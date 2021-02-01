@@ -2,7 +2,7 @@ Welcome to the singleCellTK code developers wiki!
 
 # R Development
 
-## Calling Python with reticulate
+- [Calling Python with Reticulate](https://github.com/compbiomed/singleCellTK/wiki/Calling-Python-with-Reticulate)
 
 # Documentation standards
 
