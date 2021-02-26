@@ -3,8 +3,10 @@ The tagging mechanism within singleCellTK allows setting of tags to all data ite
 ### Basic Workflow
 1. Add tag to an assay (or a subset) at the time of setting that assay (or a subset) using the `expData<-` method. If assays are already present in an object, default tag can be set to all assays in the object using `expSetDataTag` method (and setting `append` parameter to `FALSE`).
 2. Populate data items `selectInput` by specifying the tags against which the assays should be populated in the user-interface using the `updateSelectInputTag` function.
-3. Retrieve a data item (an assay or a subset (altExp) or a reducedDim) by calling the `expData` method.
+3. Retrieve a data item (an assay or a subset (altExp) or a reducedDim) by calling the `expData` method. <br><br>
 
+A summary of the tagging workflow can be better understood from the figure below:
+![Tagging Workflow](https://i.imgur.com/scpXCRd.png)<br><br>
 
 ### Setting a tag
 Tags can be set to a data item through either one of the following two ways:
