@@ -87,7 +87,8 @@ Use `expData` method (instead of the `assay` method) to retrieve and use the dat
 | snapshotAssay | ui_07_subsample.R |
 | exportAssay | ui_07_subsample.R |
 | hmAssay | ui_08_3_heatmap.R |
-Last Updated: Feb 26, 2021
+
+_Last Updated: Feb 26, 2021_
 
 ### Report Issues
 Open a Github issue and assign to **irzamsarfraz** or email to **irzam9095@gmail.com**.
