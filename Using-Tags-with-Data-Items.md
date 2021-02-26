@@ -49,7 +49,14 @@ Inside the `updateAssayInputs` function, you can use the following calls to popu
 * `expTaggedData`: Returns a list of names of data items from the input object based upon the input parameters, i.e. `tags` parameter ensures that names of data items from the specified tags are returned, and `redDims` indicates if reducedDims should also be returned in the list. 
 * `expDeleteDataTag`: Deletes a tag against a specified assay.
 
-
-
+### Workflow Example
+1. Store an assay and assign a tag to it in the server file:<br>
+`expData(sce, "counts", tag = "raw") <- rawMatrix`<br><br>
+2. Populate the data items in the UI (assuming that UI file has a `uiOutput` with id `dimRedAssaySelect`) from the server file:<br>
+`updateSelectInputTag(session, "dimRedAssaySelect", tags = c("raw"), recommended = "raw")`<br><br>
+3. Inside R functions, use a check to make sure that the data item exists in the object (can be an assay, or a subset/altExperiment or a reducedDim):<br>
+`if(assayName %in% expDataNames(sce)) stop("Data item does not exist in the input object")`<br><br>
+Use `expData` method (instead of the `assay` method) to retrieve and use the data:<br>
+`expData(sce, "normalizedCounts", tag = "normalized") <- someMethod(expData(sce, "counts"))` 
 
 
