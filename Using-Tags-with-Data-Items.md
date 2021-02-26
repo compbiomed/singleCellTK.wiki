@@ -59,4 +59,36 @@ Inside the `updateAssayInputs` function, you can use the following calls to popu
 Use `expData` method (instead of the `assay` method) to retrieve and use the data:<br>
 `expData(sce, "normalizedCounts", tag = "normalized") <- someMethod(expData(sce, "counts"))` 
 
+### List of `selectInput`s in the Toolkit
+|   Input Id    |      File     |
+| ------------- | ------------- |
+| dimRedAssaySelect | ui_04_fs_dimred.R |
+| dimRedAssaySelect_tsneUmap | ui_04_fs_dimred.R |
+| batchCorrAssay | ui_04_batchcorrect.R |
+| batchCheckAssay | - |
+| batchCheckOrigAssay | ui_04_batchcorrect.R |
+| deAssay | ui_05_1_diffex.R |
+| fmAssay | ui_05_2_findMarker.R |
+| fmHMAssay | server.R |
+| pathwayAssay | ui_06_1_pathway.R |
+| modifyAssaySelect | ui_04_batchcorrect.R |
+| normalizeAssaySelect | ui_04_batchcorrect.R |
+| seuratSelectNormalizationAssay | ui_09_2_seuratWorkflow.R |
+| assaySelectFS_Norm | ui_04_fs_dimred.R |
+| filterAssaySelect | partials.R |
+| qcAssaySelect	| ui_02_qc.R |
+| celdaAssay | ui_celda.R |
+| celdaAssayGS | ui_celda.R |
+| celdaAssaytSNE | ui_celda.R |
+| celdaAssayProbabilityMap | ui_celda.R |
+| celdaAssayModuleHeatmap | ui_celda.R |
+| depthAssay | ui_07_subsample.R |
+| cellsAssay | ui_07_subsample.R |
+| snapshotAssay | ui_07_subsample.R |
+| exportAssay | ui_07_subsample.R |
+| hmAssay | ui_08_3_heatmap.R |
+Last Updated: Feb 26, 2021
+
+### Report Issues
+Open a Github issue and assign to **irzamsarfraz** or email to **irzam9095@gmail.com**.
 
