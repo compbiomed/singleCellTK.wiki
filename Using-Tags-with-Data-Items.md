@@ -59,6 +59,9 @@ Inside the `updateAssayInputs` function, you can use the following calls to popu
 Use `expData` method (instead of the `assay` method) to retrieve and use the data:<br>
 `expData(sce, "normalizedCounts", tag = "normalized") <- someMethod(expData(sce, "counts"))` 
 
+A summary of the tagging workflow can be better understood from the figure below:
+![Tagging Workflow](https://i.imgur.com/scpXCRd.png)
+
 ### List of `selectInput`s in the Toolkit
 |   Input Id    |      File     |
 | ------------- | ------------- |
