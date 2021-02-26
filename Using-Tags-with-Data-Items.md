@@ -23,6 +23,32 @@ Using `expSetDataTag` function with `append` set to `FALSE` overrides the tag ag
 `sce <- expSetDataTag(sce, "raw", assayNames(sce), append = FALSE)` <br><br>
 The above function should be used specifically when a data object is uploaded without having tags previously stored. 
 
+### Populating `selectInput`s with Tags
+The `selectInput`s in the toolkit can be populated with all data items (assays, altExperiments/subsets or reducedDims) by using the appropriate call to the `updateSelectInputTag` function. <br><br>
+**In the UI file:**<br> 
+Create a `uiOutput`:<br> 
+`uiOutput("dimRedAssaySelect")`<br><br> 
+**In the server file:**<br> 
+Inside the `updateAssayInputs` function, you can use the following calls to populate the `selectInput` with the specified data items:<br> 
+1. Populate the `selectInput` with all available assays but do not separate by tags:<br> 
+`updateSelectInputTag(session, "dimRedAssaySelect", choices = currassays)`<br><br> 
+2. Populate the `selectInput` with all available assays and separate by tags:<br> 
+`updateSelectInputTag(session, "dimRedAssaySelect", choices = currassays, showTags = TRUE)`<br><br> 
+3. Populate the `selectInput` with only the assays from a particular tag or a list of tags:<br> 
+`updateSelectInputTag(session, "dimRedAssaySelect", tags = c("raw", "normalized"))`<br><br> 
+4. Populate the `selectInput` with only assays from a particular tag or list of tags and set one of these tags as “recommended”:<br> `updateSelectInputTag(session, "dimRedAssaySelect", tags = c("raw", "normalized"), recommended = "raw")`<br><br>
+5. By default the “label” for the `selectInput` is set to “Select assay:”, but can be changed by passing a value to the “label” parameter:<br> `updateSelectInputTag(session, "dimRedAssaySelect", tags = c("raw", "normalized"), recommended = "raw", label = "Select normalized assay:")`<br><br> 
+6. This method can also be used to populate the reducedDims from the object in the selectInput:<br>
+`updateSelectInputTag(session, “assaySelect”, tags = c(“raw”, “normalized”), recommended = “normalized”, redDims = TRUE)`<br>
+
+### Supporting Methods
+* `expSetDataTag`: Manually assign a tag to an assay. The `append` parameter in the function (default to `TRUE`) decides if an assay with a tag should be appended to the existing tags (`TRUE`) or if all tags should be overridden with the current assignment (`FALSE`).
+* `expDataNames`: Returns a combined `vector` of all data items including assays, subsets (altExperiments) and reducedDims. 
+* `expData`: Returns a data item from the object including assay, subset (altExperiment) or reducedDim based upon the name in the `i` parameter. Remaining parameters are same as `assay` method.
+* `expData<-`: Store an assay and assign a tag to it but using an additional parameter `tag`. Remaining parameters are same as `assay<-` method.
+* `expTaggedData`: Returns a list of names of data items from the input object based upon the input parameters, i.e. `tags` parameter ensures that names of data items from the specified tags are returned, and `redDims` indicates if reducedDims should also be returned in the list. 
+* `expDeleteDataTag`: Deletes a tag against a specified assay.
+
 
 
 
