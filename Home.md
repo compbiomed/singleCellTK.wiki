@@ -3,6 +3,7 @@ Welcome to the singleCellTK code developers wiki!
 # R Development
 
 - [Calling Python with Reticulate](https://github.com/compbiomed/singleCellTK/wiki/Calling-Python-with-Reticulate)
+- [Using Tags with Data Items](https://github.com/compbiomed/singleCellTK/wiki/Using-Tags-with-Data-Items)
 
 # Documentation standards
 
