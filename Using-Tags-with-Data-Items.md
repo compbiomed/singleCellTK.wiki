@@ -5,6 +5,7 @@ The tagging mechanism within singleCellTK allows setting of tags to all data ite
 2. Populate data items `selectInput` by specifying the tags against which the assays should be populated in the user-interface using the `updateSelectInputTag` function.
 3. Retrieve a data item (an assay or a subset (altExp) or a reducedDim) by calling the `expData` method.
 
+
 ### Setting a tag
 Tags can be set to a data item through either one of the following two ways:
 1. Add a tag to an assay when setting that assay to the object by using the `expData<-` setter method (instead of the `assay<-` setter method).
@@ -58,9 +59,6 @@ Inside the `updateAssayInputs` function, you can use the following calls to popu
 `if(assayName %in% expDataNames(sce)) stop("Data item does not exist in the input object")`<br><br>
 Use `expData` method (instead of the `assay` method) to retrieve and use the data:<br>
 `expData(sce, "normalizedCounts", tag = "normalized") <- someMethod(expData(sce, "counts"))` 
-
-A summary of the tagging workflow can be better understood from the figure below:
-![Tagging Workflow](https://i.imgur.com/scpXCRd.png)
 
 ### List of `selectInput`s in the Toolkit
 |   Input Id    |      File     |
