@@ -1,8 +1,9 @@
 In cases that developers need to wrap a Python module in SCTK, you will need to work with [Reticulate](https://rstudio.github.io/reticulate/). Here is the basic workflow.
 ### Prerequisites
- 1. Python and module installation
-There are different ways to install Python to your local, including a raw Python installation from [Python's official site](https://www.python.org/downloads/), an [Anaconda](https://www.anaconda.com/products/individual#Downloads) bundled installation, and Miniconda installation automatically accomplished by Reticulate. You can choose any one of your preference. But be sure all the packages that work for SCTK are installed in **the same environment**. 
-2. Reticulate installation
+ 1. Python and module installation  
+There are different ways to install Python to your local, including a raw Python installation from [Python's official site](https://www.python.org/downloads/), an [Anaconda](https://www.anaconda.com/products/individual#Downloads)/[Miniconda](https://conda.io/projects/conda/en/latest/user-guide/install/index.html) bundled installation, and Miniconda installation automatically accomplished by Reticulate. You can choose any one of your preferences. But be sure all the packages that work for SCTK are installed in **the same environment**.  
+> :warning: Recent Anaconda might be malfunctioning on some machines when users try to install packages. An old version with "conda-4.6.14" can be a workaround, according to [this GitHub Issue](https://github.com/conda/conda/issues/9367). Downloading the specific version of Miniconda installer from its [archive](https://repo.anaconda.com/miniconda/) if you have a problem with downgrading.
+2. Reticulate installation  
 In the R console, run the following command, although Reticulate should have already been installed since it is a required package of SCTK.
 ```
 > install.packages("reticulate")
