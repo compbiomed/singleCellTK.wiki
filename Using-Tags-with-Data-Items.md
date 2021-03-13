@@ -91,7 +91,28 @@ Use `expData` method (instead of the `assay` method) to retrieve and use the dat
 | exportAssay | ui_07_subsample.R |
 | hmAssay | ui_08_3_heatmap.R |
 
-_Last Updated: Feb 26, 2021_
+### List of tabs in the Toolkit with their recommended tags
+|   Tab    |      Methods     | Recommended Tag(s) |
+| -------- | ---------------- | ------------------ |
+|QC|all|raw|
+|Normalization|all|raw|
+|Normalization - Assay Options|log, log1p|raw, normalized|
+|Normalization - Assay Options|z.score|normalized|
+|Batch Correction|FastMNN, Limma, MNN|normalized|
+|Batch Correction|ZINBWaVE, ComBatSeq|raw|
+|Batch Correction|BBKNN|scaled|
+|Feature Selection|all|normalized, scaled|
+|Dimensionality Reduction|all|normalized, scaled|
+|Clustering||		
+|Differential Expression|all|normalized, scaled|
+|Find Markers|all|normalized, scaled|
+|Cell Type Labeling|all|normalized|
+|GSVA|all|normalized, scaled|
+|EnrichR||		
+|Sample Size Calculator||		
+|Curated Workflows|all|untagged|
+
+_Last Updated: March 13, 2021_
 
 ### Report Issues
 Open a Github issue and assign to **irzamsarfraz** or email to **irzam9095@gmail.com**.
