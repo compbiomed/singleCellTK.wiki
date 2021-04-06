@@ -64,6 +64,8 @@ numpyLogTransform <- function(inSCE,
   return(inSCE)
 }
 ```
+5. Additionally, SCTK's GitHub repository undergoes the [Travis CI check](https://travis-ci.org/github/compbiomed/singleCellTK). If you have written a "non-dontrun" example, you will also need to add the required Python module to the Travis YAML file in order to pass the check. The YAML file is located at `singleCellTK/.travis.yml`, and the module name should be appended to the `pip install ...` command under `before_install:` section.   
+
 Here are some points to notice:
 - The "input check" section is a must for every exported function. You might need to add others so that users can get clear guidance from error messages when they are not running in a correct manner. 
 - The code that works with NumPy is actually only the one line `transformed <- numpy$log10(mat + 1)`. Notice that, the `+` operation is still done by R. Reticulate converts the result of `mat + 1` to a `numpy.ndarray`, and passes it to Python. After the job of NumPy is done, Reticulate receives the result from Python and converts that `numpy.ndarray` back to an R `matrix`, and finally returns it to `transformed`. 
