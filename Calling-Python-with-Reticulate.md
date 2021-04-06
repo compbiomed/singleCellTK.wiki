@@ -60,7 +60,7 @@ numpyLogTransform <- function(inSCE,
   transformed <- numpy$log10(mat + 1)
   rownames(transformed) <- rownames(mat)
   colnames(transformed) <- colnames(mat)
-  sctkAssay(inSCE, assayName, "normalized") <- transformed
+  expData(inSCE, assayName, "normalized") <- transformed
   return(inSCE)
 }
 ```
@@ -69,7 +69,7 @@ numpyLogTransform <- function(inSCE,
 Here are some points to notice:
 - The "input check" section is a must for every exported function. You might need to add others so that users can get clear guidance from error messages when they are not running in a correct manner. 
 - The code that works with NumPy is actually only the one line `transformed <- numpy$log10(mat + 1)`. Notice that, the `+` operation is still done by R. Reticulate converts the result of `mat + 1` to a `numpy.ndarray`, and passes it to Python. After the job of NumPy is done, Reticulate receives the result from Python and converts that `numpy.ndarray` back to an R `matrix`, and finally returns it to `transformed`. 
-- Use `sctkAssay<-` instead of `SingleCellExperiment::assay<-`. Refer to SCTK tagging system. (**link needed**)
+- Use `expData<-` instead of `SingleCellExperiment::assay<-`. Refer to [SCTK tagging system](https://github.com/compbiomed/singleCellTK/wiki/Using-Tags-with-Data-Items#setting-a-tag).  
 ### Debugging
 #### Make sure the auto-installation works.
 You may not head to writing the wrapper at first. You need to still check if you can have the Python package installed purely via SCTK, as this is our goal to reduce the command-line workload for users without related knowledge. 
