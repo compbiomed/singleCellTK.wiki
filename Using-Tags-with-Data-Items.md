@@ -88,7 +88,7 @@ Use `expData` method (instead of the `assay` method) to retrieve and use the dat
 | depthAssay | ui_07_subsample.R |
 | cellsAssay | ui_07_subsample.R |
 | snapshotAssay | ui_07_subsample.R |
-| exportAssay | ui_07_subsample.R |
+| exportAssay | ui_export.R |
 | hmAssay | ui_08_3_heatmap.R |
 
 ### List of tabs in the Toolkit with their recommended tags
