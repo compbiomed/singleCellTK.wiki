@@ -88,8 +88,21 @@ The section refers to building Rmarkdowns that will be incorporated as tutorials
 
 ## "Dot" utility functions
 
-The dot utility functions that start with "." and are meant to be used internally within the package. These function are not exported so they are not available to the general user. There are two general scenarios when it is best to use the dot utility functions. The first is when multiple steps are needed to run a tool and the code is cleaner when broken. The second scenario is when code is being re-used across different functions. For example the function .ggScatter function is a wrapper for ggplot code and is called by several plotting functions. 
+The dot utility functions that start with "." and are meant to be used internally within the package (e.g. `.getAssay()`). These function are not exported so they are not available to the general user. There are two general scenarios when it is best to use the dot utility functions. The first is when multiple steps are needed to run a tool and the code is cleaner when broken up into different parts. The second scenario is when code is being re-used across different functions. For example the function `.ggScatter()` is a wrapper for ggplot code and is called by several plotting functions. 
 
 **Bonus tip:** all exported functions can be accessed in a package with the `::`. For example: `singleCell::runDecontX()`. The non-exported functions can still be accessed with `:::`. For example: `singleCellTK:::.setAssay()`.
 
 ## Accessors for metadata
+
+Some of the output from various tools may not fit into assay, colData, rowData, or reducedDim slots. In these cases, we store this output in the `metadata` slot of the SCE object. All of this extra output should be put into a list and stored under a list of lists for "sctk" and the tool_name:
+
+```S4Vectors::metadata(inSCE)$sctk$tool_name <- results```
+
+Some tools run and produce different results for each individual sample (e.g. most QC tools). In this case the results should be stored in a list under `tool_name` where each item in the list has the name of the sample_id: 
+
+```S4Vectors::metadata(inSCE)$sctk$tool_name$sample_id <- results```
+
+Results stored in the metadata should **NOT** be directly accessed or set in the wrapper functions. Instead, an S4 setter/getter (i.e. accessor function) should be made which is directly called in the wrapper functions. This is so if a path in the metadata needs to be altered for a tool, it will only need to be changed in the accessor and not throughout the whole toolkit. 
+
+
+
