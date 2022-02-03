@@ -94,15 +94,159 @@ The dot utility functions that start with "." and are meant to be used internall
 
 ## Accessors for metadata
 
+### Standard results
+
 Some of the output from various tools may not fit into assay, colData, rowData, or reducedDim slots. In these cases, we store this output in the `metadata` slot of the SCE object. All of this extra output should be put into a list and stored under a list of lists for "sctk" and the tool_name:
 
 ```S4Vectors::metadata(inSCE)$sctk$tool_name <- results```
 
-Some tools run and produce different results for each individual sample (e.g. most QC tools). In this case the results should be stored in a list under `tool_name` where each item in the list has the name of the sample_id: 
+Results stored in the metadata should **NOT** be directly accessed or set in the wrapper functions. Instead, an S4 setter/getter (i.e. accessor function) should be made and this accessor should be directly called within the wrapper functions. This is so if a path in the metadata needs to be altered for a tool, it will only need to be changed in the accessor and not throughout the whole toolkit. Here is an example of an S4 method for a tool called "ToolName" that has a corresponding function called `runToolName` which needs to save some results to the metadata:
+
+```
+#' @rdname s4_methods
+setGeneric("getToolNameResults", signature = "x",
+    function(x) {standardGeneric("getToolNameResults")}
+)
+
+#' @rdname s4_methods
+setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, ...){
+    results <- S4Vectors::metadata(inSCE)$sctk$tool_name
+    if(is.null(results)) {
+        stop("No results from 'ToolName' are found. Please run `runToolName` first.") 
+    }    
+    return(results)
+})
+
+#' @rdname s4_methods
+setReplaceMethod("getToolNameResults", c("SingleCellExperiment", "ANY"), function(inSCE, results, ...) {
+    S4Vectors::metadata(inSCE)$sctk$tool_name <- results
+    return(inSCE)
+})
+```
+
+Then, inside the function `runToolName`, the following code can be used to set/save the results in the metadata:
+
+```
+inSCE <- getToolNameResults(inSCE) <- results
+```
+
+If a user or another part of the toolkit (i.e. the `plotToolName` function) wants to retrieve these results then the following command can be used:
+
+```
+results <- getToolNameResults(inSCE)
+```
+
+### Results by sample
+
+Some tools run and produce different results for each individual sample (e.g. most QC tools). In this case the results should be stored in a list under `tool_name` where each item in the list has the name of the `sample_id` (which should be stored in the `sample` variable in the `colData` slot). For example:
 
 ```S4Vectors::metadata(inSCE)$sctk$tool_name$sample_id <- results```
 
-Results stored in the metadata should **NOT** be directly accessed or set in the wrapper functions. Instead, an S4 setter/getter (i.e. accessor function) should be made which is directly called in the wrapper functions. This is so if a path in the metadata needs to be altered for a tool, it will only need to be changed in the accessor and not throughout the whole toolkit. 
+Similar to the first example, an S4 accessor is needed to set and get these results. However, a second parameter must be added to pass the ID of the sample:
+
+```
+#' @rdname s4_methods
+setGeneric("getToolNameResults", signature = "x",
+    function(x) {standardGeneric("getToolNameResults")}
+)
+
+#' @rdname s4_methods
+setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, sampleID = NULL, ...){
+    all.results <- S4Vectors::metadata(inSCE)$sctk$tool_name
+    if(is.null(all.results)) {
+        stop("No results from 'ToolName' are found. Please run `runToolName` first.") 
+    }
+
+    results <- all.results
+    if(!is.null(sampleID)) {
+        if(!sampleID %in% names(all.results)) {
+            stop("The sample '", sampleID, "' was not found in the results for tool 'ToolName'")  
+        }
+        results <- all.results[[sampleID]]
+    }
+    return(results)
+})
+
+#' @rdname s4_methods
+setReplaceMethod("getToolNameResults", c("SingleCellExperiment", "character", "ANY"), function(inSCE, sampleID, results, ...) {
+    S4Vectors::metadata(inSCE)$sctk$tool_name$sample_id <- results
+    return(inSCE)
+})
+```
+
+Then, inside the function `runToolName`, the following code can be used to set/save the results in the metadata for "sample_A":
+
+```
+inSCE <- getToolNameResults(inSCE, sampleID = "sample_A") <- results
+```
+
+If a user or another part of the toolkit (i.e. the `plotToolName` function) wants to retrieve these results then the following command can be used:
+
+```
+results <- getToolNameResults(inSCE, sampleID = "sample_A")
+```
+
+### Results with analysis name
+
+Some tools may have the parameter `analysisName` which is used to allow for the tool to be run in different ways with different parameters or inputs. For example a user may run separate differential expression analyses between different groups or clusters of cells. Each result should be stored under `tool_name` and then `analysis_name`:
+
+```S4Vectors::metadata(inSCE)$sctk$tool_name$analysis_name <- results```
+
+Similar to the second example, an S4 accessor is needed to set and get these results, but this accessor needs to have an additional parameter for analysis name:
+
+```
+#' @rdname s4_methods
+setGeneric("getToolNameResults", signature = "x",
+    function(x) {standardGeneric("getToolNameResults")}
+)
+
+#' @rdname s4_methods
+setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, analysisName = NULL, ...){
+    result.names <- listToolNameResults(inSCE)
+    if(!analysisName %in% result.names) {
+        stop("The analysis '", analysisName, "' was not found in the results for tool 'ToolName'")  
+    }
+   
+    results <- S4Vectors::metadata(inSCE)$sctk$tool_name[[analysisName]]
+    return(results)
+})
+
+#' @rdname s4_methods
+setReplaceMethod("getToolNameResults", c("SingleCellExperiment", "character", "ANY"), function(inSCE, analysisName, results, ...) {
+    S4Vectors::metadata(inSCE)$sctk$tool_name$analysis_name <- results
+    return(inSCE)
+})
+```
+
+Then, inside the function `runToolName`, the following code can be used to set/save the results in the metadata for "my_analysis":
+
+```
+inSCE <- getToolNameResults(inSCE, analysisName = "my_analysis") <- results
+```
+
+If a user or another part of the toolkit (i.e. the `plotToolName` function) wants to retrieve these results then the following command can be used:
+
+```
+results <- getToolNameResults(inSCE, analysisName = "my_analysis")
+```
+
+For tools that utilize `analysisName` or something similar, there should also be a corresponding S4 method that returns a vector of analysis names. 
+
+```
+#' @rdname s4_methods
+setGeneric("listToolNameResults", signature = "x",
+    function(x) {standardGeneric("listToolNameResults")}
+)
+
+#' @rdname s4_methods
+setMethod("listToolNameResults", "SingleCellExperiment", function(inSCE, ...){
+    all.results <- S4Vectors::metadata(inSCE)$sctk$tool_name
+    if(is.null(all.results) || length(names(all.results) == 0) {
+        stop("No results from 'ToolName' are found. Please run `runToolName` first.") 
+    }
+    return(names(all.results))
+})
+```
 
 
 
