@@ -71,13 +71,18 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 
 ## 2. Build the plotting function
 
-The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix followed by the tool name or acronym. 
+The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix, followed by the tool name or acronym, followed by "Results". If our function to run the tool is called `runToolName`, then the plotting function should be `plotToolNameResults`
+
+### Multiple plots
+
+### Plot per sample
+
 
 ## 3. Building the UI
 
 ## 4. Building the report
 
-The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. 
+The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. If the function to run the tool is called `runToolName` then the report function should be called `reportToolName`.
 
 ## 5. Documentation and tutorials
 
