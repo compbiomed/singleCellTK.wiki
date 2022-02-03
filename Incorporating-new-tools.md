@@ -1,18 +1,22 @@
 # Overview
-The singleCellTK package serves as a general umbrella for incorporating a variety of single cell tools in a common framework. The process of incorporating new tools is outlined in this page and generally consists of 4 steps:
+The singleCellTK package serves as a general umbrella for incorporating a variety of single cell tools in a common framework. The process of incorporating new tools is outlined in this page and generally consists of 5 major steps or components:
 
-1. Wrapper: Make an R function that serves as a wrapper for the tool
-2. UI: Add the ability to call the wrapper function from the Shiny UI
-3. Descriptions: Add descriptions of the tool to the documentation and tutorials for both the console and UI
-4. Report: Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report
+1. Wrapper: Make an R function that serves as a wrapper for the tool (e.g. runTool)
+2. Plotter: Make an R function that plots the results of the tool (e.g. plotTool)
+3. UI: Add the ability to call the wrapper function from the Shiny UI
+4. Report: Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report (e.g. reportTool)
+5. Descriptions: Add descriptions of the tool to the documentation and tutorials for both the console and UI
 
 This page does not describe the process of actually adding function R code to the GitHub repo (e.g. checking, unit tests, function documentation, etc.). Rather this page describes the major components that are needed to fully incorporate a new tool into the SCTK framework which includes being able to perform analysis on the R console, with the Shiny UI, and generate HTML reports. 
 
-# Building the wrapper
-The first step is to build an R function that serves as a wrapper for the tool. The `SingleCellExperiment` is the primary object holding all of the single cell data and output. Each wrapper function should take a SCE object as input via the parameters `inSCE` and it should return an SCE object with the results of the tool added to it. 
+# Major steps
+
+## 1. Building the wrapper
+
+The first step is to build an R function that serves as a wrapper for the tool. The `SingleCellExperiment` is the primary object holding all of the single cell data and output. Each wrapper function should take a SCE object as input via the parameters `inSCE` and it should return an SCE object with the results of the tool added to it. Below is pseudocode that outlines the general structure that each function should take (although there always may be exceptions and differences from tool to tool):
 
 ```
-runToolName <- function(inSCE, useAssay, useAltExp, params) {
+runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1 = "default", toolParam2 = 7, toolParam3 = TRUE) {
   
   ####################################################################################
   ## First we need to extract necessary data from SCE object
@@ -30,7 +34,14 @@ runToolName <- function(inSCE, useAssay, useAltExp, params) {
   ####################################################################################  
   ## Second we need to run the specific tool with the user-supplied parameters
   ####################################################################################  
-  results <- tool(assay, params)
+ 
+  # Run tool in a single step
+  results <- tool(assay, toolParam1, toolParam2, toolParam3)
+
+  # If the tool has multiple steps, these can be implemented in "dot" utility functions to help break up the code into smaller chunks
+  temp.results <- .tool_step1(assay, toolParam1)
+  temp.results2 <- .tool_step2(temp.results, toolParam2)
+  results <- .tool_step3(temp.results2, toolParam3)
 
   ####################################################################################
   ## Add results back into SCE which depends on what the output is. If it is just a cell type labeling, then it might look like this:
@@ -58,9 +69,25 @@ runToolName <- function(inSCE, useAssay, useAltExp, params) {
 ```
 
 
-# Building the UI
+## 2. Build the plotting function
 
-# Building the website documentation and tutorials
+## 3. Building the UI
+
+## Building the website documentation and tutorials
+
 The section refers to building Rmarkdowns that will be incorporated by `pkgdown` into the SCTK website tutorials. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
 
-# Building the report
+## 4. Building the report
+
+## 5. Documentation and tutorials
+
+
+# Other considerations
+
+## "Dot" utility functions
+
+The dot utility functions that start with "." and are meant to be used internally within the package. These function are not exported so they are not available to the general user. There are two general reasons ... 
+
+Tip: all exported functions can be accessed in a package with the `::`. For example: `singleCell::runDecontX()`. The non-exported functions can still be accessed with `:::`. For example: `singleCellTK:::.setAssay()`.
+
+## Accessors for metadata
