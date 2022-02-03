@@ -1,11 +1,11 @@
 # Overview
 The singleCellTK package serves as a general umbrella for incorporating a variety of single cell tools in a common framework. The process of incorporating new tools is outlined in this page and generally consists of 5 major steps or components:
 
-1. Wrapper: Make an R function that serves as a wrapper for the tool (e.g. runTool)
-2. Plotter: Make an R function that plots the results of the tool (e.g. plotTool)
-3. UI: Add the ability to call the wrapper function from the Shiny UI
-4. Report: Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report (e.g. reportTool)
-5. Descriptions: Add descriptions of the tool to the documentation and tutorials for both the console and UI
+1. **Wrapper:** Make an R function that serves as a wrapper for the tool (e.g. runTool)
+2. **Plotter:** Make an R function that plots the results of the tool (e.g. plotTool)
+3. **UI:** Add the ability to call the wrapper function from the Shiny UI
+4. **Report:** Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report (e.g. reportTool)
+5. **Descriptions:** Add descriptions of the tool to the documentation and tutorials for both the console and UI
 
 This page does not describe the process of actually adding function R code to the GitHub repo (e.g. checking, unit tests, function documentation, etc.). Rather this page describes the major components that are needed to fully incorporate a new tool into the SCTK framework which includes being able to perform analysis on the R console, with the Shiny UI, and generate HTML reports. 
 
@@ -13,7 +13,7 @@ This page does not describe the process of actually adding function R code to th
 
 ## 1. Building the wrapper
 
-The first step is to build an R function that serves as a wrapper for the tool. The `SingleCellExperiment` is the primary object holding all of the single cell data and output. Each wrapper function should take a SCE object as input via the parameters `inSCE` and it should return an SCE object with the results of the tool added to it. Below is pseudocode that outlines the general structure that each function should take (although there always may be exceptions and differences from tool to tool):
+The first step is to build an R function that serves as a wrapper for the tool. The `SingleCellExperiment` is the primary object holding all of the single cell data and output. Each wrapper function should take a SCE object as input via the parameters `inSCE` and it should return an SCE object with the results of the tool added to it. Below is pseudocode that outlines the general structure that each function should take (although there always may be exceptions and differences from tool to tool). The standard naming convention for a function that runs a tool is to use camel case with *run* as a prefix followed by the tool name or acronym. 
 
 ```
 runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1 = "default", toolParam2 = 7, toolParam3 = TRUE) {
@@ -25,11 +25,11 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
   # Use the .getAssay function to retrieve matrix data
   assay <- .getAssay(inSCE, useAssay = useAssay, useAltExp = useAltExp)
 
-  # For cell annotations, extract from the colData
-  cell.annot <- colData(inSCE)
+  # For cell annotations, extract from the colData. Here is an example to extract the sample label:
+  cell.annot <- colData(inSCE)[,"sample"]
   
-  # For feature annotations, extract from the rowData
-  feature.annot <- rowData(inSCE)
+  # For feature annotations, extract from the rowData. Here is an example to extract the gene symbol:
+  feature.annot <- rowData(inSCE)[,"symbol"]
   
   ####################################################################################  
   ## Second we need to run the specific tool with the user-supplied parameters
@@ -57,7 +57,7 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
   rowData(inSCE)$["toolName_label"] <- results$feature_label
   
   # Any additional output from the tool that does not fit into these three categories should be stored in the metadata
-  # An S4 method should be used as a getter/setter into the metadata
+  # An S4 method should be used as a getter/setter into the metadata. See the "Other considerations" sections for more info
   getToolResults(inSCE, "analysis_name") <- results
 
   ####################################################################################
@@ -71,23 +71,25 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 
 ## 2. Build the plotting function
 
+The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix followed by the tool name or acronym. 
+
 ## 3. Building the UI
-
-## Building the website documentation and tutorials
-
-The section refers to building Rmarkdowns that will be incorporated by `pkgdown` into the SCTK website tutorials. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
 
 ## 4. Building the report
 
+The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. 
+
 ## 5. Documentation and tutorials
+
+The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
 
 
 # Other considerations
 
 ## "Dot" utility functions
 
-The dot utility functions that start with "." and are meant to be used internally within the package. These function are not exported so they are not available to the general user. There are two general reasons ... 
+The dot utility functions that start with "." and are meant to be used internally within the package. These function are not exported so they are not available to the general user. There are two general scenarios when it is best to use the dot utility functions. The first is when multiple steps are needed to run a tool and the code is cleaner when broken. The second scenario is when code is being re-used across different functions. For example the function .ggScatter function is a wrapper for ggplot code and is called by several plotting functions. 
 
-Tip: all exported functions can be accessed in a package with the `::`. For example: `singleCell::runDecontX()`. The non-exported functions can still be accessed with `:::`. For example: `singleCellTK:::.setAssay()`.
+**Bonus tip:** all exported functions can be accessed in a package with the `::`. For example: `singleCell::runDecontX()`. The non-exported functions can still be accessed with `:::`. For example: `singleCellTK:::.setAssay()`.
 
 ## Accessors for metadata
