@@ -71,7 +71,14 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 
 ## 2. Build the plotting function
 
-The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix, followed by the tool name or acronym, followed by "Results". If our function to run the tool is called `runToolName`, then the plotting function should be `plotToolNameResults`
+The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix, followed by the tool name or acronym, followed by "Results". If our function to run the tool is called `runToolName`, then the plotting function should be `plotToolNameResults`. Depending on the type of tool and what data was used, there may be one or more plots to show. For example, a QC metric from a tool may be plotted in several ways (density plot, violin plot, or on a 2D embedding plot). Plots may also be generated for a metric per sample. Below is example pseudocode for each scenario.
+
+### Simple single plot
+
+```
+plotToolNameResults <- function(inSCE, 
+
+```
 
 ### Multiple plots
 
