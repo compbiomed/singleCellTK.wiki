@@ -69,21 +69,44 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 ```
 
 
-## 2. Build the plotting function
+## 2. Building the plotter
 
-The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix, followed by the tool name or acronym, followed by "Results". If our function to run the tool is called `runToolName`, then the plotting function should be `plotToolNameResults`. Depending on the type of tool and what data was used, there may be one or more plots to show. For example, a QC metric from a tool may be plotted in several ways (density plot, violin plot, or on a 2D embedding plot). Plots may also be generated for a metric per sample. Below is example pseudocode for each scenario.
+The standard naming convention for a function that plots tool output is to use camel case with *plot* as a prefix, followed by the tool name or acronym, followed by "Results". If the function to run a tool is called `runToolName`, then the corresponding plotting function should be `plotToolNameResults`. Depending on the type of tool and what data was used, there may be one or more plots to show. For example, a QC metric from a tool may be plotted in several ways (density plot, violin plot, or on a 2D embedding plot). Plots may also be generated for a metric per sample. Below is example pseudocode for each scenario.
 
 ### Simple single plot
 
-```
-plotToolNameResults <- function(inSCE, 
+In this scenario, a single plot will be made that displays a cell annotation saved in the `colData` on a 2D embedding. We will assume the 2D embedding has already been produced by another function and saved in the object. The user does not need to specify the annotation in the `colData` because we should already know what was output by the tool. In this example, we will assume the tool produced a continuous metric called "qc_metric".
 
 ```
+plotToolNameResults <- function(inSCE, reducedDimName, ...) {
+  p <- plotSCEDimReduceColData(inSCE, reducedDimName, colorBy = "qc_metric", ...)
+  return(p)
+}
+```
+
+The `...` parameter could be used to pass other arguments to the `plotSCEDimReduceColData` function or these parameters can be directly specified in the outer tool plotting function and passed to the inner SCE plotting functions (this is the preferred method, especially if multiple plots will be generated). In general, already existing functions in the package should be used to plot data from the SCE object.  These functions generally start with the prefix "plotSCE". Other useful functions include or start with `plotSCEDensity`, `plotSCEViolin`, `plotSCEDimReduce`, and `plotSCEBar`. The ggplot object is saved and returned so users can further modify it if needed.
 
 ### Multiple plots
 
+When it is useful to plot the metric or annotation on multiple plots, we need to add options on how these plots will be returned from the function. A parameter should be added to the function called `combinePlot` which must be set to "all" or "none".
+
+```
+plotToolNameResults <- function(inSCE, reducedDimName) {
+  p1 <- plotSCEDimReduceColData(inSCE, reducedDimName = reducedDimName, colorBy = "qc_metric")
+  p2 <- plotSCEViolinColData(inSCE, coldata = "qc_metric")
+
+  plotlist <- list(p1, p2)
+  if (!is.null(combinePlot) && combinePlot == "all") {
+    plotlist <- .ggSCTKCombinePlots(plotlist, combinePlot = combinePlot, [what other )
+  }
+
+  return(plotlist)
+}
+
+```
 ### Plot per sample
 
+A parameter should be added to the function called `combinePlot` which must be set to "all", "sample", or "none".
 
 ## 3. Building the UI
 
