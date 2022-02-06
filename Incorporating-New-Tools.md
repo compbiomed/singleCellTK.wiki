@@ -136,6 +136,21 @@ plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combi
 
 The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. If the function to run the tool is called `runToolName` then the report function should be called `reportToolName`.
 
+### Results Rmarkdown template
+
+Each tool should have an Rmarkdown template that describes the tool and plots the output. All Rmarkdown (.Rmd) files are stored in the `inst/rmarkdown` directory within the package so they will be included in the package installation. Subdirectories can be made within this directory to group Rmd files from similar tools (e.g. `qc`). 
+
+### Results report function
+
+```
+reportToolName <- function(inSCE, output_file = NULL, output_dir = ".") {
+  rmarkdown::render(system.file("rmarkdown/qc/Tool.Rmd",
+                    package = "singleCellTK"), params = list(object = inSCE),
+                    output_file = output_file, output_dir = output_dir)
+}
+```
+
+
 ## 5. Documentation and tutorials
 
 The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
