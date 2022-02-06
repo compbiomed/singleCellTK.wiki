@@ -129,21 +129,84 @@ plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combi
 }
 ```
 
+## 3. Building the tool description
 
-## 3. Building the UI
 
-## 4. Building the report
+## 4. Building the UI
 
-The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. If the function to run the tool is called `runToolName` then the report function should be called `reportToolName`.
+## 5. Building the report
 
-### Results Rmarkdown template
+The standard naming convention for a function that creates a report for tool output is to use camel case with *report* as a prefix followed by the tool name or acronym. If the function to run the tool is called `runToolName` then the report function should be called `reportToolName`. To build a report for the tool, two items are needed: an Rmarkdown template (.Rmd file) and a function that calls `rmarkdown::render` with this file.
 
-Each tool should have an Rmarkdown template that describes the tool and plots the output. All Rmarkdown (.Rmd) files are stored in the `inst/rmarkdown` directory within the package so they will be included in the package installation. Subdirectories can be made within this directory to group Rmd files from similar tools (e.g. `qc`). 
+### Rmarkdown template for displaying tool results
 
-### Results report function
+Each tool should have an Rmarkdown template that describes the tool and plots the output. All Rmarkdown (.Rmd) files are stored in the `inst/rmarkdown` directory within the package so they will be included in the package installation. Subdirectories can be made within this directory to group Rmd files from similar tools (e.g. `qc`). Each template should start with a header that looks like this:
 
 ```
-reportToolName <- function(inSCE, output_file = NULL, output_dir = ".") {
+---
+title: "Identification of contamination using decontX"
+date: "`r format(Sys.time(), '%B %d, %Y')`"
+params:
+  object: object
+output:
+  html_document:
+    number_sections: yes
+    toc: yes
+    code_folding: hide
+---
+```
+
+The `params` tag is used to pass in outside parameters and objects (e.g. SCE object) from the function that calls the report (see next section). Everything else should be relatively standard and not changed. Packages that need to be loaded for the rmarkdown to run should be listed next in a section. The `message = FALSE` indicates that no messages from this code chunk will be displayed in the HTML output and the `include = FALSE` indicates that the code itself will not be included in the HTML output. 
+
+~~~
+```{r toolName_library, message = FALSE, include = FALSE}
+require(singleCellTK)
+require(ggplot2)
+```
+~~~
+
+Next, a section to read in the parameters should be included:
+
+~~~
+```{r toolName_params}
+sce <- params$object
+```
+~~~
+
+In this case, the SCE object will now be stored in a variable called `sce` and used in the rest of the report. Next the output of the tool will be made and displayed:
+
+~~~
+```{r toolName_output, results = "asis", fig.align = "center", warning = FALSE, message = FALSE}
+  cat(paste0('# ', "toolName", ' {.tabset} \n\n'))
+  plotToolName(sce)
+```
+~~~
+
+If multiple plots are returned, they can be displayed using the next level of "tab" feature of Rmarkdown. For this to work, the `results` parameter needs to be set to "asis". 
+
+~~~
+```{r toolName_output, results = "asis", fig.align = "center", warning = FALSE, message = FALSE}
+  results <- plotToolName(sce)
+  cat(paste0('# ', "toolName", ' {.tabset} \n\n')).  # Tab for tool results
+
+  cat(paste0('## Score \n\n')). # Subtab for a separate plot of the tool results
+  results[["score"]]
+
+  cat(paste0('## Clusters \n\n'))
+  results[["clusters"]]
+  
+  cat(paste0('## Parameters \n\n'))
+  getToolNameResults(sce)$params. # data.frame of parameters used when calling the tool
+```
+
+~~~
+**Note:** Remember to always name each code chunk something unique for code quality and debugging purposes. 
+
+### Report function for displaying tool results
+The `system.file` command is used to locate the Rmd file within the package installation directory. The path should start with "rmarkdown" (not include "inst") and then contain the relative path to the Rmd file (e.g. `"rmarkdown/qc/Tool.Rmd"`). Some parameters should always be included in these report functions. `outputFilePrefix` gives the prefix name of the HTML file and should be passed to the `output_file` parameter of the `render` function. `outputDir` give the path where the HTML file will be generated and should be passed to the `output_dir` parameter in the `render` function. The default of `outputDir` should be the current directory `"."`.  
+
+```
+reportToolName <- function(inSCE, outputFilePrefix = NULL, outputDir = ".") {
   rmarkdown::render(system.file("rmarkdown/qc/Tool.Rmd",
                     package = "singleCellTK"), params = list(object = inSCE),
                     output_file = output_file, output_dir = output_dir)
@@ -151,7 +214,7 @@ reportToolName <- function(inSCE, output_file = NULL, output_dir = ".") {
 ```
 
 
-## 5. Documentation and tutorials
+## 6. Documentation and tutorials
 
 The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
 
