@@ -1,11 +1,12 @@
 # Overview
 The singleCellTK package serves as a general umbrella for incorporating a variety of single cell tools in a common framework. The process of incorporating new tools is outlined in this page and generally consists of 5 major steps or components:
 
-1. **Wrapper:** Make an R function that serves as a wrapper for the tool (e.g. runTool)
-2. **Plotter:** Make an R function that plots the results of the tool (e.g. plotTool)
+1. **Wrapper:** Make an R function that serves as a wrapper for the tool (e.g. runToolName)
+2. **Plotter:** Make an R function that plots the results of the tool (e.g. plotToolName)
+3. **Description:** Add a function that describes the function and its output (e.g. descToolName)
 3. **UI:** Add the ability to call the wrapper function from the Shiny UI
-4. **Report:** Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report (e.g. reportTool)
-5. **Descriptions:** Add descriptions of the tool to the documentation and tutorials for both the console and UI
+4. **Report:** Add a Rmarkdown template and an R function that describes the tool and plots the results generated from the tool in a report (e.g. reportToolName)
+5. **Documentation:** Add descriptions of the tool to the documentation and tutorials for the console, UI, and reports.
 
 This page does not describe the process of actually adding function R code to the GitHub repo (e.g. checking, unit tests, function documentation, etc.). Rather this page describes the major components that are needed to fully incorporate a new tool into the SCTK framework which includes being able to perform analysis on the R console, with the Shiny UI, and generate HTML reports. 
 
@@ -118,7 +119,7 @@ plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combi
     inSCESub <- inSCE[, sampleInd]
     p1 <- plotSCEDimReduceColData(inSCESub, reducedDimName = reducedDimName, colorBy = "qc_metric")
     p2 <- plotSCEViolinColData(inSCESub, coldata = "qc_metric")
-    plotlist[[i]] <- list(p1, p2)
+    plotlist[[i]] <- list(dimred = p1, violin = p2)
   }
 
   if (!is.null(combinePlot) && combinePlot %in% c("all", "sample")) {
@@ -129,7 +130,22 @@ plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combi
 }
 ```
 
-## 3. Building the tool description
+## 3. Building the tool descriptor
+
+The descriptor is just a function that has basic descriptions of the tool and its parameters and outputs. The standard naming convention for a function that has descriptions is to use camel case with *desc* as a prefix followed by the tool name or acronym. If the function to run a tool is called `runToolName`, then the corresponding description function should be `descToolName`. The function should be added to the `R/descriptions.R` file and **NOT** exported. The function should return a list with the following components:
+
+* introduction - A few sentences describing the tool and what it does.
+* parameters_overview - Sentence(s) describing the key parameters.
+* parameters - A list with an element for each parameter. The key/name in the list should be the same as the parameter and the value of the item item should describe the parameter.
+* output_overview - Sentences describing the the main output variables, especially those stored in the assay, colData, rowData, or reducedDim slots.
+* outputs - A list with an element for each output. The key/name in the list should be the same as the parameter and the value of the item item should describe the parameter.
+* functions - A list describing the primary functions. The items in the list should be called "run", "plot", and "report".
+
+```
+descToolName <- function() {
+  
+}
+```
 
 
 ## 4. Building the UI
@@ -144,7 +160,7 @@ Each tool should have an Rmarkdown template that describes the tool and plots th
 
 ```
 ---
-title: "Identification of contamination using decontX"
+title: "Clustering using toolName"
 date: "`r format(Sys.time(), '%B %d, %Y')`"
 params:
   object: object
@@ -156,7 +172,7 @@ output:
 ---
 ```
 
-The `params` tag is used to pass in outside parameters and objects (e.g. SCE object) from the function that calls the report (see next section). Everything else should be relatively standard and not changed. Packages that need to be loaded for the rmarkdown to run should be listed next in a section. The `message = FALSE` indicates that no messages from this code chunk will be displayed in the HTML output and the `include = FALSE` indicates that the code itself will not be included in the HTML output. 
+The title should be customized for each tool to briefly describe what is does. The toolName should also be included in the title. The `params` tag is used to pass in outside parameters and objects (e.g. SCE object) from the function that calls the report (see next section). Everything else should be relatively standard and not changed. Packages that need to be loaded for the rmarkdown to run should be listed next in a section. The `message = FALSE` indicates that no messages from this code chunk will be displayed in the HTML output and the `include = FALSE` indicates that the code itself will not be included in the HTML output. 
 
 ~~~
 ```{r toolName_library, message = FALSE, include = FALSE}
@@ -173,37 +189,46 @@ sce <- params$object
 ```
 ~~~
 
-In this case, the SCE object will now be stored in a variable called `sce` and used in the rest of the report. Next the output of the tool will be made and displayed:
+In this case, the SCE object will now be stored in a variable called `sce` and used in the rest of the report. Additional parameters for tweaking the output may be also in the `params` object.
+
+Next, the output of the tool will be made and displayed. We assume that each tool will be under its own section in the contents of the Rmarkdown file. This lets us easily combine templates from different tools into one file. To do this we must print (or `cat`) the first hashtag ('#') which denotes a new section. Then each plot for the tool will receive its own tab by assigning a new header with a double hashtag ('##'). Note that Rmarkdown knows that the double hashtag is a tab and not a new section in the Table of Contents because of the `{.tabset}` tag that is present in the header for the overall tool. For this to work, the `results` parameter needs to be set to "asis" so Rmarkdown knows to interpret the cat statements as code and not text. 
 
 ~~~
-```{r toolName_output, results = "asis", fig.align = "center", warning = FALSE, message = FALSE}
-  cat(paste0('# ', "toolName", ' {.tabset} \n\n'))
-  plotToolName(sce)
-```
-~~~
-
-If multiple plots are returned, they can be displayed using the next level of "tab" feature of Rmarkdown. For this to work, the `results` parameter needs to be set to "asis". 
-
-~~~
-```{r toolName_output, results = "asis", fig.align = "center", warning = FALSE, message = FALSE}
+```{r toolName_output, results = "asis", fig.align = "center"}
   results <- plotToolName(sce)
-  cat(paste0('# ', "toolName", ' {.tabset} \n\n')).  # Tab for tool results
 
-  cat(paste0('## Score \n\n')). # Subtab for a separate plot of the tool results
-  results[["score"]]
+  # Tab for tool results
+  cat(paste0('# toolName Results', ' {.tabset} \n\n')).  
 
-  cat(paste0('## Clusters \n\n'))
-  results[["clusters"]]
+  # Subtab for a separate plot of the tool results
+  cat(paste0('## Embedding \n\n')). 
+  results[["dimred"]]
+
+  cat(paste0('## Violin \n\n'))
+  results[["violin"]]
   
+  # Final tab to display the parameters used
   cat(paste0('## Parameters \n\n'))
-  getToolNameResults(sce)$params. # data.frame of parameters used when calling the tool
+  getToolNameResults(sce)$params
 ```
+~~~
+
+Finally, the description of the tool should be displayed at the end: **This may need updating**
 
 ~~~
-**Note:** Remember to always name each code chunk something unique for code quality and debugging purposes. 
+```{r tool_description, include = FALSE, warning = FALSE, message = FALSE}
+description_toolName <- descToolName()
+```
+
+# {.unlisted .unnumbered .toc-ignore}
+`r description_runEmptyDrops`
+~~~
+
+**Note:** When writing Rmd templates, remember to always name each code chunk something unique for code quality and debugging purposes. 
 
 ### Report function for displaying tool results
-The `system.file` command is used to locate the Rmd file within the package installation directory. The path should start with "rmarkdown" (not include "inst") and then contain the relative path to the Rmd file (e.g. `"rmarkdown/qc/Tool.Rmd"`). Some parameters should always be included in these report functions. `outputFilePrefix` gives the prefix name of the HTML file and should be passed to the `output_file` parameter of the `render` function. `outputDir` give the path where the HTML file will be generated and should be passed to the `output_dir` parameter in the `render` function. The default of `outputDir` should be the current directory `"."`.  
+
+The function should call the `system.file` command which is used to locate the Rmd file within the package installation directory. The path should start with "rmarkdown" (do not include "inst") and then contain the relative path to the Rmd file (e.g. `"rmarkdown/qc/Tool.Rmd"`). Some parameters should always be included in these report functions. `outputFilePrefix` gives the prefix name of the HTML file and should be passed to the `output_file` parameter of the `render` function. `outputDir` give the path where the HTML file will be generated and should be passed to the `output_dir` parameter in the `render` function. The default of `outputDir` should be the current directory `"."`.  
 
 ```
 reportToolName <- function(inSCE, outputFilePrefix = NULL, outputDir = ".") {
@@ -216,8 +241,15 @@ reportToolName <- function(inSCE, outputFilePrefix = NULL, outputDir = ".") {
 
 ## 6. Documentation and tutorials
 
-The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. 
+The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. These tutorials should be included under the subdirectory `vignettes/articles/`. 
 
+### R console tutorials
+
+These tutorials describe how to run the toolkit functions in the R console (on the R terminal) and should begin the the prefix "cnsl_". 
+
+### Shiny tutorials
+
+These tutorials describe how to run the toolkit functions in the Shiny GUI and should begin the the prefix "ui_". 
 
 # Other considerations
 
