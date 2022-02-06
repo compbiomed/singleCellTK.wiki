@@ -127,7 +127,7 @@ plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combi
 
   return(plotlist)
 }
-
+```
 
 
 ## 3. Building the UI
