@@ -69,6 +69,9 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 }
 ```
 
+**Other notes:**
+* If your tool is in Python, learn how to appropriately [use the reticulate package](Calling-Python-with-Reticulate).
+* If the tool creates a new data object (e.g. assay) that is stored back into the SCE object, learn how to [use tags with the expDAta function](Using-Tags-with-Data-Items)
 
 ## 2. Building the plotter
 
