@@ -243,11 +243,17 @@ reportToolName <- function(inSCE, outputFilePrefix = NULL, outputDir = ".") {
 
 The section refers to building Rmarkdowns that will be incorporated as tutorials by `pkgdown` into the SCTK website. This does not refer to the documentation for each individual function performed by `roxygen`, which should be completed in the R wrapper step. These tutorials should be included under the subdirectory `vignettes/articles/`. 
 
-### R console tutorials
+### R console documentation and tutorials
 
-These tutorials describe how to run the toolkit functions in the R console (on the R terminal) and should begin the the prefix "cnsl_". 
+The documentation pages describe how to run different tools that perform the same operation in the R console (on the R terminal) and should begin the the prefix "cnsl_". Every tool needs to be added and described in at least one part of the documentation. 
 
-### Shiny tutorials
+**[Need to add description of documentation pages]**
+
+The tutorial describes how to analyze a dataset from start to finish in the R console. Usually only one tool is highlighted per section. 
+
+**[Need to add description of tutorial pages]**
+
+### Shiny GUI documentation and tutorials
 
 These tutorials describe how to run the toolkit functions in the Shiny GUI and should begin the the prefix "ui_". 
 
