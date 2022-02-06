@@ -88,16 +88,16 @@ The `...` parameter could be used to pass other arguments to the `plotSCEDimRedu
 
 ### Multiple plots
 
-When it is useful to plot the metric or annotation on multiple plots, we need to add options on how these plots will be returned from the function. A parameter should be added to the function called `combinePlot` which must be set to "all" or "none".
+When it is useful to plot the metric or annotation on multiple plots, we need to add options on how these plots will be returned from the function. A parameter should be added to the function called `combinePlot` which must be set to "all" or "none". In the code below, the utility function `.ggSCTKCombinePlots` will take different plots and combine them into a single plot in a specific order using the `cowplot` package.
 
 ```
-plotToolNameResults <- function(inSCE, reducedDimName) {
+plotToolNameResults <- function(inSCE, reducedDimName, combinePlot = c("none", "all")) {
   p1 <- plotSCEDimReduceColData(inSCE, reducedDimName = reducedDimName, colorBy = "qc_metric")
   p2 <- plotSCEViolinColData(inSCE, coldata = "qc_metric")
 
   plotlist <- list(p1, p2)
   if (!is.null(combinePlot) && combinePlot == "all") {
-    plotlist <- .ggSCTKCombinePlots(plotlist, combinePlot = combinePlot, [what other )
+    plotlist <- .ggSCTKCombinePlots(plotlist, combinePlot = combinePlot, [what other parameters are important here?] )
   }
 
   return(plotlist)
@@ -106,7 +106,29 @@ plotToolNameResults <- function(inSCE, reducedDimName) {
 ```
 ### Plot per sample
 
-A parameter should be added to the function called `combinePlot` which must be set to "all", "sample", or "none".
+In some scenarios, a several plots will be created for each *sample*. In these cases the parameter `combinePlot` should be added to the function and set to one of "all", "sample", or "none". "all" will combine all samples into a single plot, "sample" will combine plots related to a single sample together, and "none" will return a "list of lists" where the ggplot objects for each sample are grouped together in a list labeled by the sample ID.
+
+```
+plotToolNameResults <- function(inSCE, reducedDimName, sampleLabel = NULL, combinePlot = c("none", "all")) {
+  samples <- unique(sampleLabel)
+  plotlist <- list()
+  for(i in samples) {
+    sampleInd <- which(sample == x)
+    sampleSub <- sample[sampleInd]
+    inSCESub <- inSCE[, sampleInd]
+    p1 <- plotSCEDimReduceColData(inSCESub, reducedDimName = reducedDimName, colorBy = "qc_metric")
+    p2 <- plotSCEViolinColData(inSCESub, coldata = "qc_metric")
+    plotlist[[i]] <- list(p1, p2)
+  }
+
+  if (!is.null(combinePlot) && combinePlot %in% c("all", "sample")) {
+    plotlist <- .ggSCTKCombinePlots(plotlist, combinePlot = combinePlot, [what other parameters are important here?] )
+  }
+
+  return(plotlist)
+}
+
+
 
 ## 3. Building the UI
 
