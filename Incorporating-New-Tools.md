@@ -285,7 +285,7 @@ setGeneric("getToolNameResults", signature = "x",
 )
 
 #' @rdname s4_methods
-setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, ...){
+setMethod("getToolNameResults", signature(x = "SingleCellExperiment"), function(x){
     results <- S4Vectors::metadata(inSCE)$sctk$tool_name
     if(is.null(results)) {
         stop("No results from 'ToolName' are found. Please run `runToolName` first.") 
@@ -297,7 +297,7 @@ setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, ...){
 setGeneric("getToolNameResults<-", function(x, value) standardGeneric("getToolNameResults<-"))
 
 #' @rdname s4_methods
-setReplaceMethod("getToolNameResults", signature = c("SingleCellExperiment"), function(inSCE, results, ...) {
+setReplaceMethod("getToolNameResults", signature(x = "SingleCellExperiment"), function(x, value) {
     S4Vectors::metadata(inSCE)$sctk$tool_name <- results
     return(inSCE)
 })
