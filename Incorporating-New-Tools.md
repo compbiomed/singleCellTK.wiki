@@ -294,7 +294,10 @@ setMethod("getToolNameResults", "SingleCellExperiment", function(inSCE, ...){
 })
 
 #' @rdname s4_methods
-setReplaceMethod("getToolNameResults", c("SingleCellExperiment", "ANY"), function(inSCE, results, ...) {
+setGeneric("getToolNameResults<-", function(x, value) standardGeneric("getToolNameResults<-"))
+
+#' @rdname s4_methods
+setReplaceMethod("getToolNameResults", signature = c("SingleCellExperiment"), function(inSCE, results, ...) {
     S4Vectors::metadata(inSCE)$sctk$tool_name <- results
     return(inSCE)
 })
@@ -303,7 +306,7 @@ setReplaceMethod("getToolNameResults", c("SingleCellExperiment", "ANY"), functio
 Then, inside the function `runToolName`, the following code can be used to set/save the results in the metadata:
 
 ```
-inSCE <- getToolNameResults(inSCE) <- results
+getToolNameResults(inSCE) <- results
 ```
 
 If a user or another part of the toolkit (i.e. the `plotToolName` function) wants to retrieve these results then the following command can be used:
