@@ -420,7 +420,7 @@ setGeneric("listToolNameResults", signature = "x",
 #' @rdname s4_methods
 setMethod("listToolNameResults", "SingleCellExperiment", function(inSCE, ...){
     all.results <- S4Vectors::metadata(inSCE)$sctk$tool_name
-    if(is.null(all.results) || length(names(all.results) == 0) {
+    if(is.null(all.results) || length(names(all.results)) == 0) {
         stop("No results from 'ToolName' are found. Please run `runToolName` first.") 
     }
     return(names(all.results))
