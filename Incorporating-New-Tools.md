@@ -391,6 +391,9 @@ setMethod("getToolNameResults", signature(x = "SingleCellExperiment"), function(
 })
 
 #' @rdname s4_methods
+setGeneric("getToolNameResults<-", function(x, analysisName, value) standardGeneric("getToolNameResults<-"))
+
+#' @rdname s4_methods
 setReplaceMethod("getToolNameResults", signature(x = "SingleCellExperiment"), function(x, analysisName, value, ...) {
     S4Vectors::metadata(x)$sctk$tool_name$analysis_name <- value
     return(x)
