@@ -23,8 +23,8 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
   ## First we need to extract necessary data from SCE object
   ####################################################################################
   
-  # Use the .getAssay function to retrieve matrix data
-  assay <- .getAssay(inSCE, useAssay = useAssay, useAltExp = useAltExp)
+  # Use the expData function to retrieve matrix data
+  assay <- expData(inSCE, useAssay = useAssay, useAltExp = useAltExp)
 
   # For cell annotations, extract from the colData. Here is an example to extract the sample label:
   cell.annot <- colData(inSCE)[,"sample"]
@@ -49,7 +49,7 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
   ####################################################################################
     
   # New matrices should be stored back in the assay
-  assay(inSCE, "new_assay_name") <- results$matrix
+  expData(inSCE, assayName = "new_assay_name", tag = "normalized") <- results$matrix
   
   # New cell annotations should be prefixed with the algorithm/tool name and put back in the colData
   colData(inSCE)$["toolName_label"] <- results$cell_label
@@ -71,7 +71,7 @@ runToolName <- function(inSCE, useAssay = "counts", useAltExp = NULL, toolParam1
 
 **Other notes:**
 * If your tool is in Python, learn how to appropriately [use the reticulate package](Calling-Python-with-Reticulate).
-* If the tool creates a new data object (e.g. assay) that is stored back into the SCE object, learn how to [use tags with the expDAta function](Using-Tags-with-Data-Items)
+* If the tool creates a new data object (e.g. assay) that is stored back into the SCE object, learn how to [use tags with the expData function](Using-Tags-with-Data-Items)
 
 ## 2. Building the plotter
 
