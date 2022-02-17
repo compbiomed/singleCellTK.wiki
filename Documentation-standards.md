@@ -13,13 +13,22 @@ In contrast to function names and parameters, colnames, rownames and list names 
 
 # Function documentation
 
-The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. 
+The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. To learn the basic syntax of these, read through the roxygen2 vignettes. The sections below describe some common "rules of thumb" used in this package to keep the content of documentation relatively standardized across developers and functions. 
 
 ## Title
 
 ## Description
 
 ## Parameters
+
+An example of a parameter is shown below. 
+```
+#' @param method A single character for specific differential expression
+#' analysis method. Choose from \code{'wilcox'}, \code{'MAST'}, \code{'DESeq2'},
+#' \code{'Limma'}, and \code{'ANOVA'}. Default \code{"wilcox"}.
+```
+
+Here is a list of commonly used parameters and their description:
 
 ## Return 
 
@@ -28,10 +37,5 @@ The syntax defined by the package [roxygen2](https://cran.r-project.org/web/pack
 ## Examples
 
 
-```
-#' @param method A single character for specific differential expression
-#' analysis method. Choose from \code{'wilcox'}, \code{'MAST'}, \code{'DESeq2'},
-#' \code{'Limma'}, and \code{'ANOVA'}. Default \code{"wilcox"}.
-```
 
 * The default value should be described at the end of the parameter description and wrapped in `\code{}`  
