@@ -13,22 +13,85 @@ In contrast to function names and parameters, colnames, rownames and list names 
 
 # Function documentation
 
-The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. To learn the basic syntax of these, read through the roxygen2 vignettes. The sections below describe some common "rules of thumb" used in this package to keep the content of documentation relatively standardized across developers and functions. 
+The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. To learn the basic syntax of these components, read through the roxygen2 vignettes. The sections below describe some common "rules of thumb" used in this package to keep the content of documentation relatively standardized across developers and functions. 
 
 ## Title
 
+This should be a brief description of the tool and what it is trying to do:
+
+```
+Find doublets using Scrublet
+```
+
+or 
+
+```
+Detect contamination with DecontX
+```
+
+You do not need to go into detail or mention that the tool will be run on the SCE object. 
+
 ## Description
+
 
 ## Parameters
 
-An example of a parameter is shown below. 
+### General syntax
+
+Parameter names should also be Camel Case. The general syntax should have the parameter name followed by a space, the parameter type followed by a period, the 
+
 ```
-#' @param method A single character for specific differential expression
-#' analysis method. Choose from \code{'wilcox'}, \code{'MAST'}, \code{'DESeq2'},
-#' \code{'Limma'}, and \code{'ANOVA'}. Default \code{"wilcox"}.
+#' @param name Type. Description. [options]. Default \code{value}.
 ```
 
-Here is a list of commonly used parameters and their description:
+The types can include Character, Integer, Numeric, Boolean, Character vector, matrix, etc. It is also okay to combine the type and description into a single sentence if it sounds better: 
+
+```
+#' @param name A character vector used to do something. [options]. Default \code{value}.
+```
+
+The default value should be described at the end of the parameter description and wrapped in `\code{}`  
+
+### Categorical
+
+Here is an example of a categorical parameter where the user must choose one option:
+
+```
+#' @param method Character. Which differential expression
+#' method to use. One of \code{'wilcox'}, \code{'MAST'}, \code{'DESeq2'},
+#' \code{'Limma'}, or \code{'ANOVA'}. Default \code{"wilcox"}.
+```
+
+For these categorical variables where the user must choose one, make sure to list the options in the parameter description and **remember to use the `match.arg()` call within the function**.
+
+### Boolean
+
+Here is an example of a boolean parameter that must take the value of TRUE/FALSE:
+
+```
+#' @param removeNA Boolean. If \code{FALSE}, features not found in
+#' \code{inSCE} will be given \code{NA} and the returned vector will be the same
+#' length as \code{features}. If \code{TRUE}, then the \code{NA}
+#' values will be removed from the returned vector. Default \code{FALSE}.
+```
+
+Make sure to always describe the default option first. It is often helpful to explicitly describe both options, although not always necessary. 
+
+### Common parameters
+
+Here is a list of commonly used parameters and their descriptions:
+
+| Parameter   | Description | Notes |
+| ----------- | ----------- | ----- |
+| inSCE    | A \linkS4class{SingleCellExperiment} object. |  |
+| useAssay | A string specifying which assay in the SCE to use. Default \code{'counts'}. | Make sure to change the default depending on the needs of the tool |
+
+
+Reminder:
+* The syntax \link{function} can be used to link to a specific function within the same package
+* The syntax \link[package]{function} can be used to link to function or class in another package
+* The syntax \linkS4class{class} can be used to link to a class of another package
+
 
 ## Return 
 
@@ -38,4 +101,3 @@ Here is a list of commonly used parameters and their description:
 
 
 
-* The default value should be described at the end of the parameter description and wrapped in `\code{}`  
