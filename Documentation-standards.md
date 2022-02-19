@@ -50,7 +50,7 @@ The types can include `Character`, `Integer`, `Numeric`, `Boolean`, `Character v
 #' @param name A character vector used to do something. [options]. Default \code{value}.
 ```
 
-If the variable is categorical, Boolean, or has different options, then each option should be described. For example, if setting the parameter to `NULL` turns off the use of the parameter, this should be explicitly described. If the parameter has different input types with different behaviors, this should also be describe. For example, if the user supplies a a single character string to the parameter, then a vector will be pulled from the `colData` using that string as a header. However if user supplies a vector to the parameter, the the vector is used directly and should be checked to be the same length as the number of cells in the SCE object.
+If the variable is categorical, Boolean, or has different options, then each option should be described. For example, if setting the parameter to `NULL` turns off the use of the parameter, this should be explicitly described. If the parameter has different input types with different behaviors, this should also be describe. For example, if the user supplies a a single character string to the parameter, then a vector will be pulled from the `colData` using that string as a header. However if user supplies a vector to the parameter, the the vector is used directly and should be checked to be the same length as the number of cells in the SCE object. Both of these scenarios should be described if they are possible. 
 
 Finally, the default value should be described at the end of the parameter description and wrapped in `\code{}`. Any mention of other parameters or values (e.g. `TRUE`, `FALSE`, `NULL`, `NA`, etc.) should be wrapped in `\code{}`. **If a parameter does not have a default value, then it should almost always be listed before other parameters that have defaults as these will need to be specified by the user.** 
 
@@ -107,7 +107,7 @@ Here is a list of commonly used parameters and their descriptions:
 * The syntax `\link[package]{function}` can be used to link to function or class in another package
 * The syntax `\linkS4class{class}` can be used to link to a class of another package
 * Always spell out `TRUE` and `FALSE` and do not use `T` or `F`. Remember to use `isTRUE(param)` within the function to test what the a Boolean parameter is.
-
+* Use the `\itemize{}` or `\enumerate{}` tags if you have several options that need to be described in detail. These tags can also be used in the `@details` section.
 
 ## Return 
 
