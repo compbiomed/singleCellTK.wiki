@@ -101,7 +101,32 @@ Here is a list of commonly used parameters and their descriptions:
 
 ## See also
 
+The `@seealso` tag is useful for linking to other related functions in this package or other related packages. 
+
 ## Examples
 
+The `@examples` tag is used to show a small example that runs very quickly (it should take less than ~5 seconds). To save time, there is a small dataset called "scExample" already available in the package which can be loaded with the `data` function. This small dataset does contain empty droplets which should be removed before applying any function that is supposed to run on cells. Here is an example with the QC function "runPerCellQC":
+
+```
+#' @examples
+#' data(scExample)
+#' sce <- subsetSCECols(sce, colData = "type != 'EmptyDroplet'")
+#' sce <- runPerCellQC(sce)
+```
+
+There may be times where a function requires internet connection (e.g. queries an external database) or just takes a long time to run and there is no way to get around it. In these cases, the specific lines of code should be wrapped in the `\dontrun{}` tag:
+
+```
+#' @examples
+#' data(scExample)
+#' sce <- subsetSCECols(sce, colData = "type != 'EmptyDroplet'")
+#' 
+#' \dontrun{
+#' sce <- runCellQC(sce)
+#' reportCellQC(sce)
+#' }
+```
+
+In general, the reporting functions and functions that use reticulate to call Python should also not be run. 
 
 
