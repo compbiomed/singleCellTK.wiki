@@ -38,19 +38,21 @@ You do not need to go into detail or mention that the tool will be run on the SC
 
 ### General syntax
 
-Parameter names should also be Camel Case. The general syntax should have the parameter name followed by a space, the parameter type followed by a period, the 
+Parameter names should also be Camel Case. The general syntax of the description should have the parameter name followed by a space, the parameter type followed by a period, a description of potential options that the parameter can take, and default listed at the end:
 
 ```
 #' @param name Type. Description. [options]. Default \code{value}.
 ```
 
-The types can include Character, Integer, Numeric, Boolean, Character vector, matrix, etc. It is also okay to combine the type and description into a single sentence if it sounds better: 
+The types can include `Character`, `Integer`, `Numeric`, `Boolean`, `Character vector`, etc. It is also okay to combine the type and description into a single sentence if it sounds better: 
 
 ```
 #' @param name A character vector used to do something. [options]. Default \code{value}.
 ```
 
-The default value should be described at the end of the parameter description and wrapped in `\code{}`  
+If the variable is categorical, Boolean, or has different options, then each option should be described. For example, if setting the parameter to `NULL` turns off the use of the parameter, this should be explicitly described. If the parameter has different input types with different behaviors, this should also be describe. For example, if the user supplies a a single character string to the parameter, then a vector will be pulled from the `colData` using that string as a header. However if user supplies a vector to the parameter, the the vector is used directly and should be checked to be the same length as the number of cells in the SCE object.
+
+Finally, the default value should be described at the end of the parameter description and wrapped in `\code{}`. Any mention of other parameters or values (e.g. `TRUE`, `FALSE`, `NULL`, `NA`, etc.) should be wrapped in `\code{}`. **If a parameter does not have a default value, then it should almost always be listed before other parameters that have defaults as these will need to be specified by the user.** 
 
 ### Categorical
 
@@ -87,10 +89,12 @@ Here is a list of commonly used parameters and their descriptions:
 | useAssay | A string specifying which assay in the SCE to use. Default \code{'counts'}. | Make sure to change the default depending on the needs of the tool |
 
 
-Reminder:
-* The syntax \link{function} can be used to link to a specific function within the same package
-* The syntax \link[package]{function} can be used to link to function or class in another package
-* The syntax \linkS4class{class} can be used to link to a class of another package
+### Other tips
+
+* The syntax `\link{function}` can be used to link to a specific function within the same package
+* The syntax `\link[package]{function}` can be used to link to function or class in another package
+* The syntax `\linkS4class{class}` can be used to link to a class of another package
+* Always spell out `TRUE` and `FALSE` and do not use `T` or `F`. Remember to use `isTRUE(param)` within the function to test what the a Boolean parameter is.
 
 
 ## Return 
