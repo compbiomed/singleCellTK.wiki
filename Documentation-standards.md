@@ -147,7 +147,41 @@ In general, the reporting functions and functions that use reticulate to call Py
 
 ## Consolidating documentation for related functions
 
-The `@rdname` tag can be used to 
+The `@rdname` tag can be used to group similar functions in the same documentation Rd file. For example, there are multiple importCellRanger functions which all have the same tag and thus will show up in the same help file:
+
+```
+#' @rdname importCellRanger
+#' @order 1
+```
+
+The order tag is optional but can be used to control the order in which functions show up in the help file. This method can also be used to have a single documentation for all of the functions for a single group all functions for a given tool together in the same documentation. The @name  
+
+```
+#' Doing something with toolName
+#' 
+#' This tool does this thing really well.
+#'
+#' @param param1 [param used in "runToolName" function]
+#' @param param2 [param used in "plotToolName" function]
+#' @param param3 [param used in "reportToolName" function]
+#' @name toolName
+NULL
+#> NULL
+
+#' @rdname toolName
+#' @order 1
+runDecontX <- function() {...}
+
+#' @rdname toolName
+#' @order 2
+plotDecontX <- function() {...}
+
+#' @rdname toolName
+#' @order 3
+reportDecontX <- function() {...}
+```
+
+We are moving towards documenting tools this way although many of the tools previously included in singleCellTK still have separate documentation for each function.
 
 # Example
 
