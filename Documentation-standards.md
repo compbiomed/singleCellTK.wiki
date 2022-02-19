@@ -31,8 +31,9 @@ Detect contamination with DecontX
 
 You do not need to go into detail or mention that the tool will be run on the SCE object. 
 
-## Description
+## Description/Details
 
+The `@description` section is supposed to be a relatively short couple of sentences describing what the function does. Any major details about how to run the function in different scenarios should be described in the `@details` section. 
 
 ## Parameters
 
