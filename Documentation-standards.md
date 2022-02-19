@@ -170,15 +170,15 @@ NULL
 
 #' @rdname toolName
 #' @order 1
-runDecontX <- function() {...}
+runToolName <- function(param1) {...}
 
 #' @rdname toolName
 #' @order 2
-plotDecontX <- function() {...}
+plotToolName <- function(param2) {...}
 
 #' @rdname toolName
 #' @order 3
-reportDecontX <- function() {...}
+reportToolName <- function(param3) {...}
 ```
 
 We are moving towards documenting tools this way although many of the tools previously included in singleCellTK still have separate documentation for each function.
