@@ -154,16 +154,16 @@ The `@rdname` tag can be used to group similar functions in the same documentati
 #' @order 1
 ```
 
-The order tag is optional but can be used to control the order in which functions show up in the help file. This method can also be used to have a single documentation for all of the functions for a single group all functions for a given tool together in the same documentation. The @name  
+The order tag is optional but can be used to control the order in which functions show up in the help file. This method can also be used to have a single documentation for all of the functions for a single group all functions for a given tool together in the same documentation. In this scenario, the @name tag is needed to specify the name and `NULL` needs to follow the documentation.
 
 ```
 #' Doing something with toolName
 #' 
 #' This tool does this thing really well.
 #'
-#' @param param1 [param used in "runToolName" function]
-#' @param param2 [param used in "plotToolName" function]
-#' @param param3 [param used in "reportToolName" function]
+#' @param param1 Param used in "runToolName" function.
+#' @param param2 Param used in "plotToolName" function.
+#' @param param3 Param used in "reportToolName" function.
 #' @name toolName
 NULL
 #> NULL
@@ -183,6 +183,5 @@ reportToolName <- function(param3) {...}
 
 We are moving towards documenting tools this way although many of the tools previously included in singleCellTK still have separate documentation for each function.
 
-# Example
 
 
