@@ -55,7 +55,7 @@ If the variable is categorical, Boolean, or has different options, then each opt
 Finally, the default value should be described at the end of the parameter description and wrapped in `\code{}`. Any mention of other parameters or values (e.g. `TRUE`, `FALSE`, `NULL`, `NA`, etc.) should be wrapped in `\code{}`. **If a parameter does not have a default value, then it should almost always be listed before other parameters that have defaults as these will need to be specified by the user.** 
 
 
-### Numeric/Integer
+### Numeric/Integer parameter
 
 ```
 #' @param minCounts Numeric. Used for gene filtering prior to PCA. Genes
@@ -65,7 +65,7 @@ are excluded. Default \code{3}.
 
 Note how another parameter in the function, `minCells`, is reference and wrapped in `\code{}`. 
 
-### Categorical
+### Categorical parameter
 
 Here is an example of a categorical parameter where the user must choose one option:
 
@@ -77,7 +77,7 @@ Here is an example of a categorical parameter where the user must choose one opt
 
 For these categorical variables where the user must choose one, make sure to list the options in the parameter description and **remember to use the `match.arg()` call within the function**.
 
-### Boolean
+### Boolean parameter
 
 Here is an example of a boolean parameter that must take the value of TRUE/FALSE:
 
@@ -101,7 +101,7 @@ Here is a list of commonly used parameters and their descriptions:
 | altExpName | |
 | useAltExp | | 
 
-### Other tips
+### Other parameter tips
 
 * The syntax `\link{function}` can be used to link to a specific function within the same package
 * The syntax `\link[package]{function}` can be used to link to function or class in another package
