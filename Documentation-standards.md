@@ -13,7 +13,7 @@ In contrast to function names and parameters, colnames, rownames and list names 
 
 # Function documentation
 
-The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. To learn the basic syntax of these components, read through the roxygen2 vignettes. The sections below describe some common "rules of thumb" used in this package to keep the content of documentation relatively standardized across developers and functions. 
+The syntax defined by the package [roxygen2](https://cran.r-project.org/web/packages/roxygen2/) is used to document functions. There are 5 main parts to the documentation of a function: title, description, parameters, return value, and examples. An optional (but important) part is the "See also" section. To learn the basic syntax of these components, read through the roxygen2 vignettes such as [this](https://cran.r-project.org/web/packages/roxygen2/vignettes/rd.html) one. The sections below describe some common "rules of thumb" used in this package to keep the content of documentation relatively standardized across developers and functions. 
 
 ## Title
 
@@ -99,7 +99,7 @@ Here is a list of commonly used parameters and their descriptions:
 | inSCE    | A \linkS4class{SingleCellExperiment} object. |  |
 | useAssay | A string specifying which assay in the SCE to use. Default \code{'counts'}. | Make sure to change the default depending on the needs of the tool |
 | altExpName | |
-
+| useAltExp | | 
 
 ### Other tips
 
@@ -114,6 +114,10 @@ Here is a list of commonly used parameters and their descriptions:
 ## See also
 
 The `@seealso` tag is useful for linking to other related functions in this package or other related packages. It is not required but important to think about as this can help users know what other functions may be useful. If the series of functions related to a particular tool (e.g. runToolName, plotToolName, reportToolName, etc.) are not included in the same documentation using the `@rdname` tag, then they should be referenced here. 
+
+## Export
+
+If the function is supposed to be accessible by the user, remember to add the `@export` tag. 
 
 ## Examples
 
@@ -140,5 +144,11 @@ There may be times where a function requires internet connection (e.g. queries a
 ```
 
 In general, the reporting functions and functions that use reticulate to call Python should also not be run. 
+
+## Consolidating documentation for related functions
+
+The `@rdname` tag can be used to 
+
+# Example
 
 
