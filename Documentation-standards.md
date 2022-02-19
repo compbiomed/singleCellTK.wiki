@@ -54,12 +54,23 @@ If the variable is categorical, Boolean, or has different options, then each opt
 
 Finally, the default value should be described at the end of the parameter description and wrapped in `\code{}`. Any mention of other parameters or values (e.g. `TRUE`, `FALSE`, `NULL`, `NA`, etc.) should be wrapped in `\code{}`. **If a parameter does not have a default value, then it should almost always be listed before other parameters that have defaults as these will need to be specified by the user.** 
 
+
+### Numeric/Integer
+
+```
+#' @param minCounts Numeric. Used for gene filtering prior to PCA. Genes
+expressed at fewer than \code{minCounts} in fewer than \code{minCells}
+are excluded. Default \code{3}.
+```
+
+Note how another parameter in the function, `minCells`, is reference and wrapped in `\code{}`. 
+
 ### Categorical
 
 Here is an example of a categorical parameter where the user must choose one option:
 
 ```
-#' @param method Character. Which differential expression
+#' @param method Character. Choose which differential expression
 #' method to use. One of \code{'wilcox'}, \code{'MAST'}, \code{'DESeq2'},
 #' \code{'Limma'}, or \code{'ANOVA'}. Default \code{"wilcox"}.
 ```
@@ -87,6 +98,7 @@ Here is a list of commonly used parameters and their descriptions:
 | ----------- | ----------- | ----- |
 | inSCE    | A \linkS4class{SingleCellExperiment} object. |  |
 | useAssay | A string specifying which assay in the SCE to use. Default \code{'counts'}. | Make sure to change the default depending on the needs of the tool |
+| altExpName | |
 
 
 ### Other tips
@@ -101,7 +113,7 @@ Here is a list of commonly used parameters and their descriptions:
 
 ## See also
 
-The `@seealso` tag is useful for linking to other related functions in this package or other related packages. 
+The `@seealso` tag is useful for linking to other related functions in this package or other related packages. It is not required but important to think about as this can help users know what other functions may be useful. If the series of functions related to a particular tool (e.g. runToolName, plotToolName, reportToolName, etc.) are not included in the same documentation using the `@rdname` tag, then they should be referenced here. 
 
 ## Examples
 
