@@ -112,6 +112,21 @@ Here is a list of commonly used parameters and their descriptions:
 
 ## Return 
 
+### Run functions
+
+In general, the return statement should describe what is given back to the user. For most functions that run a tool (e.g. `runToolName`), the output will be an SCE object. It is helpful to describe what is specifically put into the SCE object and where. For example, if a new matrix is produced, you can say that the SCE object will be returned with a new matrix in the `assay` slot. Here is an example for Scrublet, which describes some new cell annotations that are returned in the `colData` slot:
+
+```
+#' @return A \linkS4class{SingleCellExperiment} object with
+#'  \code{scrub_doublets} output appended to the
+#'  \link{colData} slot. The columns include
+#'  \emph{scrublet_score} and \emph{scrublet_call}.
+```
+### Plot functions
+
+
+
+
 ## See also
 
 The `@seealso` tag is useful for linking to other related functions in this package or other related packages. It is not required but important to think about as this can help users know what other functions may be useful. If the series of functions related to a particular tool (e.g. runToolName, plotToolName, reportToolName, etc.) are not included in the same documentation using the `@rdname` tag, then they should be referenced here. 
