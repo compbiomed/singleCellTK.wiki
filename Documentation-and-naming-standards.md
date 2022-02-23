@@ -101,12 +101,20 @@ Make sure to always describe the default option first. It is often helpful to ex
 
 Here is a list of commonly used parameters and their descriptions:
 
+In general the "use" prefix means get something out of the SCE where as the "Name" suffix means that something will be put into the SCE with that name.  
+
 | Parameter   | Description | Notes |
 | ----------- | ----------- | ----- |
 | inSCE    | A \linkS4class{SingleCellExperiment} object. |  |
 | useAssay | A string specifying which assay in the SCE to use. Default \code{'counts'}. | Make sure to change the default depending on the needs of the tool |
 | altExpName | |
 | useAltExp | | 
+| sample | |
+| batch | |
+| cluster | |
+| reducedDimName or useReducedDim? | Need to standardize these |
+| delayedArrray | | 
+ 
 
 ### Other parameter tips
 
