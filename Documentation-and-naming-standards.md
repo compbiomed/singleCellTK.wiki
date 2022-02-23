@@ -123,6 +123,7 @@ In general the "use" prefix means get something out of the SCE where as the "Nam
 * The syntax `\linkS4class{class}` can be used to link to a class of another package
 * Always spell out `TRUE` and `FALSE` and do not use `T` or `F`. Remember to use `isTRUE(param)` within the function to test what the a Boolean parameter is.
 * Use the `\itemize{}` or `\enumerate{}` tags if you have several options that need to be described in detail. These tags can also be used in the `@details` section.
+* If including three dots ("...") as argument, make sure to add it to the list of parameters in the documentation, otherwise "check" will give you a warning. 
 
 ## Return 
 
