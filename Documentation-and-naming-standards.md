@@ -17,6 +17,8 @@ The syntax defined by the package [roxygen2](https://cran.r-project.org/web/pack
 
 ## Title
 
+### Run functions
+
 This should be a brief description of the tool and what it is trying to do:
 
 ```
@@ -28,6 +30,10 @@ or
 ```
 Detect contamination with DecontX
 ```
+
+### Plot functions
+
+### Report/get
 
 You do not need to go into detail or mention that the tool will be run on the SCE object. 
 
