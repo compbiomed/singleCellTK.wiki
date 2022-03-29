@@ -2,7 +2,7 @@
 
 [Add]
 
-# Bioconductor releases
+# Create a Bioconductor release
 
 Bioconductor releases only happen twice per year during the Spring (April) and Fall (October).
 
@@ -19,9 +19,19 @@ git fetch bioc
 git merge bioc/master
 ```
 
-3) Repeat steps XXXX-XXXX in the [Create a GitHub release](#create-a-github-release)
+3) Repeat steps XXXX-XXXX in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
 
 4) Push to Bioconductor
+
+Here is the command to push the master branch to the Bioconductor development branch:
+
+```
+add code
+```
+
+The latest Bioconductor checks for the devel branch can be found here:
+
+https://bioconductor.org/checkResults/devel/bioc-LATEST/singleCellTK/
 
 5) Post Bioconductor release
 
@@ -36,7 +46,7 @@ git switch -c RELEASE_X_XX
 git push upstream
 ```
 
-b) The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps XXXX-XXXX from the a**GitHub Releases** workflow need to be repeated. 
+b) The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps XXXX-XXXX from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated. 
 
 
 
