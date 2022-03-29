@@ -23,12 +23,14 @@ bioc	git@git.bioconductor.org:packages/singleCellTK.git (fetch)
 bioc	git@git.bioconductor.org:packages/singleCellTK.git (push)
 ```
 
-(ii) Make sure you have the appropriate credentials to add to the Bioconductor repo. You can check which packages you have access to as a manager at [BiocCredentials](https://git.bioconductor.org/BiocCredentials).
+(ii) Make sure you have the appropriate credentials to add to the Bioconductor repo. You can check which packages you have access to as a manager at [BiocCredentials](https://git.bioconductor.org/BiocCredentials). If you do not have access, an existing manager needs to email the BioC list according to [these instructions](https://bioconductor.org/developers/how-to/git/change-maintainer/). 
 
 (iii) Add a SSH key
 
-A SSH key needs to be created on your local machine (or where ever you are pushing your local repo to BioC). The SSH key can be added to your GitHub account using [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). You may need to copy the key manually using the BiocCredentials site (there is an option 
+A SSH key needs to be created on your local machine (or where ever you are pushing your local repo to BioC). The SSH key can be added to your GitHub account using [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). You may need to copy the key manually using the BiocCredentials site (there is an option to add keys after you login).
 
+Other questions may be answered on the BioC [FAQ page](https://bioconductor.org/developers/how-to/git/push-to-github-bioc/).
+ 
 ## b) Fetch and merge previous changes
 
 The previous changes made by Bioconductor should be retrieved. This should only really be the version number in the DESCRIPTION file:
@@ -39,7 +41,9 @@ git fetch bioc
 git merge bioc/master
 ```
 
-## c) Repeat steps XXXX-XXXX in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
+## c) Create a new GitHub release
+
+Repeat steps XXXX-XXXX in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
 
 ## d) Push to Bioconductor
 
@@ -58,11 +62,11 @@ And the latest checks for the release branch can be found here:
 
 http://bioconductor.org/checkResults/release/bioc-LATEST/singleCellTK/
 
-## e) Post Bioconductor release
+## e) Bioconductor post-release
 
 These steps need to be done after each new release:
 
-a) Fetch the new version stored in the branch that looks like `RELEASE_X_XX` (e.g. RELEASE_3_14), create a copy branch, and push it back to the main repo:
+(i) Fetch the new version stored in the branch that looks like `RELEASE_X_XX` (e.g. RELEASE_3_14), create a copy branch, and push it back to the main repo:
 
 ```
 git fetch bioc
@@ -71,12 +75,14 @@ git switch -c RELEASE_X_XX
 git push upstream
 ```
 
-b) The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps XXXX-XXXX from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated to create the documentation. 
+(ii) The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps XXXX-XXXX from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated to create the documentation. 
 
 ```
 git checkout devel
 git merge RELEASE_X_XX
 ```
 
+(iii) Create a new GitHub release
 
+Repeat steps XXXX-XXXX in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
 
