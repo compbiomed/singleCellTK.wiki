@@ -33,13 +33,15 @@ Other questions may be answered on the BioC [FAQ page](https://bioconductor.org/
  
 ## b) Fetch and merge previous changes
 
-The previous changes made by Bioconductor should be retrieved. This should only really be the version number in the DESCRIPTION file:
+The previous changes made by Bioconductor should be retrieved: 
 
 ```
 git checkout devel
 git fetch bioc
 git merge bioc/master
 ```
+
+It should only really be the version number in the `DESCRIPTION` file that has been updated.
 
 ## c) Create a new GitHub release
 
