@@ -17,11 +17,18 @@ A series of major checks should be made to ensure everything is updated:
 3. The build does not have new errors or warnings with `BiocCheck::BiocCheck()`. Note that there may be a warning due to file sizes in the .git directory. This can be ignored. The BiocCheck logs can also be observed in a GitHub Actions workflow. 
 
 ## C) Bump up the version in the ‘DESCRIPTION’ file
-* Minor releases should bump the last number. For example: 2.0.0 → 2.0.1
-* Major releases should push the last number to “99”. This will cause the major release number to be updated on the next Bioconductor release. For example, 1.0.99 in the Bioconductor development branch will become 2.0.0 in the next Bioconductor release branch. 
-* The middle number should be odd when pushing to the Bioconductor development branch. 
 
-> Note: After each major Bioconductor release, the number should be updated on the ‘master’ and ‘devel’ branches in GitHub by pulling from the Bioconductor repos. This is described in the [Create a Bioconductor release](create-a-bioconductor-release) section.
+* Minor releases should bump the last number. For example: 2.0.0 → 2.0.1
+* Major releases should push the second number to “99”. This will cause the major release number to be updated on the next Bioconductor release. For example, 1.99.x in the Bioconductor development branch will become 2.0.0 in the next Bioconductor release branch. 
+* When working on [creating a Bioconductor release](#create-a-bioconductor-release), after pulling and merging from `bioc/master`, the version number should be automatically updated where the second number is odd. If this number is higher than the current version, usually we can just use it. If the bioc devel version (what you pulled) is lower than the current version, you should make sure the second number is odd. Examples:
+
+|Current Version|Bioc devel Version|Should bump to|
+| --- | --- | --- |
+|2.4.1|2.5.0|2.5.x/2.7.x/...|
+|2.1.3|2.5.2|2.5.x/2.7.x/...|
+|2.6.2|2.3.1|2.7.x/2.9.x/...|
+
+> Note: After each major Bioconductor release, the number should be updated on the ‘master’ and ‘devel’ branches in GitHub by pulling from the Bioconductor repos. This is described in the [Create a Bioconductor release](#create-a-bioconductor-release) section.
 
 ## D) Build new docs
 
@@ -89,22 +96,36 @@ Bioconductor releases only happen twice per year during the Spring (April) and F
 
 These steps only need to be done once to ensure you have access to the repo.
 
-1. Add the Bioconductor GitHub to your remotes. Here we generally use the term "bioc" to refer to this remote rather than "upstream" which is used frequently on the Bioconductor websites. You can check to see if you have a bioc remote set up with the following command:
+### 1. Add Bioc remote
+
+Add the Bioconductor GitHub to your remotes. Here we generally use the term "bioc" to refer to this remote rather than "upstream" which is used frequently on the Bioconductor websites. You can check to see if you have a bioc remote set up with the following command:
 
 ```
 git remote -v
 ```
 
-And there should some be output that look like this:
+If you have already added the Bioc remote, there should be some output that looks like this:
 
 ```
-bioc	git@git.bioconductor.org:packages/singleCellTK.git (fetch)
-bioc	git@git.bioconductor.org:packages/singleCellTK.git (push)
+bioc    git@git.bioconductor.org:packages/singleCellTK.git (fetch)
+bioc    git@git.bioconductor.org:packages/singleCellTK.git (push)
+origin  https://github.com/{yourUserName}/singleCellTK.git (fetch)
+origin  https://github.com/{yourUserName}/singleCellTK.git (push)
+upstream        https://github.com/compbiomed/singleCellTK.git (fetch)
+upstream        https://github.com/compbiomed/singleCellTK.git (push)
 ```
 
-2. Make sure you have the appropriate credentials to add to the Bioconductor repo. You can check which packages you have access to as a manager at [BiocCredentials](https://git.bioconductor.org/BiocCredentials). If you do not have access, an existing manager needs to email the BioC list according to [these instructions](https://bioconductor.org/developers/how-to/git/change-maintainer/). 
+where `bioc` refers to the Bioconductor remote, `origin` refers to your forked GitHub repository, and `upstream` refers to the main GitHub repository which belongs to "compbiomed". If you don't see the first two lines that start with `bioc`, please run under local SCTK repo directory:
 
-3. Add a SSH key
+```
+git remote add upstream git@git.bioconductor.org:packages/singleCellTK.git
+```
+
+### 2. Get credential
+
+Make sure you have the appropriate credentials to add to the Bioconductor repo. You can check which packages you have access to as a manager at [BiocCredentials](https://git.bioconductor.org/BiocCredentials). If you do not have access, an existing manager needs to email the BioC list according to [these instructions](https://bioconductor.org/developers/how-to/git/change-maintainer/). 
+
+### 3. Add a SSH key
 
 A SSH key needs to be created on your local machine (or where ever you are pushing your local repo to BioC). The SSH key can be added to your GitHub account using [these instructions](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account). You may need to copy the key manually using the BiocCredentials site (there is an option to add keys after you login).
 
@@ -132,7 +153,7 @@ Here is the command to push the master branch to the Bioconductor development br
 
 ```
 git checkout master
-git push master bioc
+git push bioc master
 ```
 
 The latest Bioconductor checks for the devel branch can be found here:
