@@ -139,13 +139,17 @@ The previous changes made by Bioconductor should be retrieved:
 git checkout devel
 git fetch bioc
 git merge bioc/master
+# Fix the conflict that usually happens in the DESCRIPTION file for the version number
+# Commit the change
 ```
 
-It should only really be the version number in the `DESCRIPTION` file that has been updated.
+It should only really be the version number in the `DESCRIPTION` file that has been updated. Please also refer to [the version number section](#c-bump-up-the-version-in-the-description-file) or [Bioc Version Numbering](https://bioconductor.org/developers/how-to/version-numbering/) to make sure the committed version is valid to be pushed to Bioc. 
+
+> The Bioconductor repository has multiple branches. In terms of git branches which you can see in your terminal, they are `master` and `RELEASE_X_XX`. Here, `RELEASE_X_XX` is for the record of all released version, while `master` is the developmental branch. This is different from `compbiomed/singleCellTK` repo, where `master` is for latest release and `devel` is the developmental branch. 
 
 ## C) Create a new GitHub release
 
-Repeat steps D-G in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
+Repeat steps D-G in the [Create a GitHub release](#d-build-new-docs) section to create a new Github release on the master branch.
 
 ## D) Push to Bioconductor
 
@@ -177,14 +181,11 @@ git switch -c RELEASE_X_XX
 git push upstream
 ```
 
-2. The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps D-G from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated to create the documentation. 
+2. Merge from the release branch so that only the version number in the `DESCRIPTION` file should be updated. 
 
 ```
 git checkout devel
 git merge RELEASE_X_XX
 ```
 
-3. Create a new GitHub release
-
-Repeat steps D-G in the [Create a GitHub release](#create-a-github-release) section to create a new Github release on the master branch.
-
+and steps D-G from the [Create a GitHub release](#d-build-new-docs) workflow need to be repeated to create a new GitHub release that match to the Bioconductor release. 
