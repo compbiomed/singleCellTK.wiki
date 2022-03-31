@@ -1,6 +1,6 @@
 # Create a GitHub release
 
-## A) Checkout the ‘devel’ branch and make sure you have the latest changes:
+## A) Checkout the "devel" branch and make sure you have the latest changes:
 
 ```
 git checkout devel
@@ -12,7 +12,7 @@ Here, "upstream" is referring to the remote that links to the singleCellTK repo 
 ## B) Perform checks
 A series of major checks should be made to ensure everything is updated:
 
-1. All new items and major bug fixes are listed in the ‘NEWS.md’ file. The date should be updated in the NEWS file
+1. All new items and major bug fixes are listed in the "NEWS.md" file. The date should be updated in the NEWS file
 2. The build is passing on [GitHub Actions](https://github.com/compbiomed/singleCellTK/actions).
 3. The build does not have new errors or warnings with `BiocCheck::BiocCheck()`. Note that there may be a warning due to file sizes in the .git directory. This can be ignored. The BiocCheck logs can also be observed in a GitHub Actions workflow. 
 
@@ -28,7 +28,7 @@ A series of major checks should be made to ensure everything is updated:
 |2.1.3|2.5.2|2.5.x/2.7.x/...|
 |2.6.2|2.3.1|2.7.x/2.9.x/...|
 
-> Note: After each major Bioconductor release, the number should be updated on the ‘master’ and ‘devel’ branches in GitHub by pulling from the Bioconductor repos. This is described in the [Create a Bioconductor release](#create-a-bioconductor-release) section.
+> Note: After each major Bioconductor release, the number should be updated on the ‘master’ and ‘devel’ branches in GitHub by pulling from the Bioconductor repos. This is described in the [Create a Bioconductor release](#e-bioconductor-post-release) section.
 
 ## D) Build new docs
 
@@ -54,7 +54,7 @@ Checkout master, merge changes from devel, and push to the compbiomed repo:
 
 ```
 git checkout master
-git merge master devel
+git merge devel
 git push upstream master
 ```
 
@@ -177,7 +177,7 @@ git switch -c RELEASE_X_XX
 git push upstream
 ```
 
-2. The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps XXXX-XXXX from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated to create the documentation. 
+2. The version number in the `DESCRIPTION` file needs to be updated to match the release branch and steps D-G from the [Create a GitHub release](#create-a-github-release) workflow need to be repeated to create the documentation. 
 
 ```
 git checkout devel
