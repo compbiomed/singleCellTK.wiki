@@ -12,9 +12,9 @@ Here, "upstream" is referring to the remote that links to the singleCellTK repo 
 ## B) Perform checks
 A series of major checks should be made to ensure everything is updated:
 
-1. All new items and major bug fixes are listed in the ‘NEWS’ file. The date should be updated in the NEWS file
+1. All new items and major bug fixes are listed in the ‘NEWS.md’ file. The date should be updated in the NEWS file
 2. The build is passing on [GitHub Actions](https://github.com/compbiomed/singleCellTK/actions).
-3. The build does not have new errors or warnings with `BiocCheck::Check()`. Note that there may be a warning due to file sizes in the .git directory. This can be ignored. The BiocCheck logs can also be observed in a GitHub Actions workflow. 
+3. The build does not have new errors or warnings with `BiocCheck::BiocCheck()`. Note that there may be a warning due to file sizes in the .git directory. This can be ignored. The BiocCheck logs can also be observed in a GitHub Actions workflow. 
 
 ## C) Bump up the version in the ‘DESCRIPTION’ file
 * Minor releases should bump the last number. For example: 2.0.0 → 2.0.1
