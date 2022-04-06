@@ -1,8 +1,8 @@
-Welcome to the singleCellTK developers wiki! singleCellTK is a framework for incorporating different tools under unified workflows which can be run using the R console, a Shiny GUI, or within Rmarkdown reports. singleCellTK is a Bioconductor package and so all code should conform to Bioconductor standards.
+Welcome to the singleCellTK developers wiki! singleCellTK is a framework for incorporating different tools under unified workflows which can be run using the R console, a Shiny GUI, or within Rmarkdown reports. singleCellTK is a Bioconductor package and so all code should conform to Bioconductor standards. Please read over the Bioconductor [coding style](http://bioconductor.org/developers/how-to/coding-style/) and [general package guidelines](http://bioconductor.org/developers/package-guidelines/) before starting to write your code. The pages listed below describe requirements and suggestions specific to the singleCellTK package. 
 
-**Setting up the environment**
+**Coding environment and lifecycle**
 - [Developer Environment Setup](Developer-Environment-Setup)
-- Coding lifecycle (Under construction)
+- Recommended procedures for adding and checking new code (Under construction)
 - [Creating new releases](Creating-new-releases) (Only useful for singleCellTK repo managers)
 
 **Adding new tools**
@@ -13,5 +13,5 @@ Welcome to the singleCellTK developers wiki! singleCellTK is a framework for inc
 
 **Setting up a Shiny server**
 - [Installing the SCTK Shiny app on a server](Installing-the-SCTK-Shiny-app-on-a-server)
-- Shiny best practices
+- [Best practices for the Shiny GUI](Shiny-Best-Practices)
 
