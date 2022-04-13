@@ -82,15 +82,13 @@ git push upstream master
 ## H) Create new Docker images on DockerHub
 
 1. Here are the steps to update `sctk-qc` 
-
-a) Include new dependency packages 
 * Include new linux and python dependencies in Dockerfile (append to the list of packages installed via apt-get / pip install)
 * Include new R depencencies in install_packages.R if not specified in DESCRIPTION file
-b) Build new docker image under the same folder of Dockerfile 
+* Build new docker image under the same folder of Dockerfile 
 ```
 docker build -t campbio/sctk_qc:new_version .
 ```
-c) Test new docker image. Debug until it works well in example dataset
+* Test new docker image. Debug until it works well in example dataset
 
 2. Here are the steps to update `sctk-shiny` **[Ali TODO]**
 
