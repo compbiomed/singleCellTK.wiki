@@ -82,6 +82,7 @@ git push upstream master
 ## H) Create new Docker images on DockerHub
 
 1. Here are the steps to update `sctk-qc` 
+
 a) Include new dependency packages 
 * Include new linux and python dependencies in Dockerfile (append to the list of packages installed via apt-get / pip install)
 * Include new R depencencies in install_packages.R if not specified in DESCRIPTION file
