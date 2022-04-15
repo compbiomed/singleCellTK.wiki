@@ -4,6 +4,7 @@ Welcome to the singleCellTK developers wiki! singleCellTK is a framework for inc
 - [Developer Environment Setup](Developer-Environment-Setup)
 - Recommended procedures for adding and checking new code (Under construction)
 - [Creating new releases](Creating-new-releases) (Only useful for singleCellTK repo managers)
+- [Code best practices](Coding-best-practices)
 
 **Adding new tools**
 - [Writing code to incorporate new tools](Incorporating-New-Tools)
