@@ -125,7 +125,7 @@ upstream        https://github.com/compbiomed/singleCellTK.git (push)
 where `bioc` refers to the Bioconductor remote, `origin` refers to your forked GitHub repository, and `upstream` refers to the main GitHub repository which belongs to "compbiomed". If you don't see the first two lines that start with `bioc`, please run under local SCTK repo directory:
 
 ```
-git remote add upstream git@git.bioconductor.org:packages/singleCellTK.git
+git remote add bioc git@git.bioconductor.org:packages/singleCellTK.git
 ```
 
 ### 2. Get credential
