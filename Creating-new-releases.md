@@ -16,7 +16,7 @@ A series of major checks should be made to ensure everything is updated:
 2. The build is passing on [GitHub Actions](https://github.com/compbiomed/singleCellTK/actions).
 3. The build does not have new errors or warnings with `BiocCheck::BiocCheck()`. Note that there may be a warning due to file sizes in the .git directory. This can be ignored. The BiocCheck logs can also be observed in a GitHub Actions workflow. 
 
-## C) Bump up the version in the ‘DESCRIPTION’ file
+## C) Bump up the version in the ‘DESCRIPTION’ file and `NEWS.md`
 
 * Minor releases should bump the last number. For example: 2.0.0 → 2.0.1
 * Major releases should push the second number to “99”. This will cause the major release number to be updated on the next Bioconductor release. For example, 1.99.x in the Bioconductor development branch will become 2.0.0 in the next Bioconductor release branch. 
@@ -29,6 +29,8 @@ A series of major checks should be made to ensure everything is updated:
 |2.6.2|2.3.1|2.7.x/2.9.x/...|
 
 > Note: After each major Bioconductor release, the number should be updated on the ‘master’ and ‘devel’ branches in GitHub by pulling from the Bioconductor repos. This is described in the [Create a Bioconductor release](#e-bioconductor-post-release) section.
+
+* In `NEWS.md`, describe the updates in that come with the new release at the top of the file, following the format of previous entries in the file. 
 
 ## D) Build new docs
 
