@@ -153,7 +153,7 @@ git merge bioc/master
 # Commit the change
 ```
 
-It should only really be the version number in the `DESCRIPTION` file that has been updated. Please also refer to [the version number section](#c-bump-up-the-version-in-the-description-file) or [Bioc Version Numbering](https://bioconductor.org/developers/how-to/version-numbering/) to make sure the committed version is valid to be pushed to Bioc. 
+⚠️ It should only really be the version number in the `DESCRIPTION` file that has been updated. Please also refer to [the version number section](#c-bump-up-the-version-in-the-description-file) or [Bioc Version Numbering](https://bioconductor.org/developers/how-to/version-numbering/) to make sure the committed version is valid to be pushed to Bioc. 
 
 > The Bioconductor repository has multiple branches. In terms of git branches which you can see in your terminal, they are `master` and `RELEASE_X_XX`. Here, `RELEASE_X_XX` is for the record of all released version, while `master` is the developmental branch. This is different from `compbiomed/singleCellTK` repo, where `master` is for latest release and `devel` is the developmental branch. 
 
