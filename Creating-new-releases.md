@@ -149,6 +149,7 @@ git checkout devel
 git fetch bioc
 git merge bioc/master
 # Fix the conflict that usually happens in the DESCRIPTION file for the version number
+# Bump version number as needed. Make sure the new version number is valid for Bioc Devel
 # Commit the change
 ```
 
@@ -192,9 +193,25 @@ git push upstream
 
 2. Merge from the release branch so that only the version number in the `DESCRIPTION` file should be updated. 
 
+⚠️ Do not merge the BioC release to `devel` branch yet, because there might already be some updates in `devel` after you pushed to `bioc/master`. We should really keep things in GitHub Release and BioConductor Release consistent. 
+
 ```
-git checkout devel
+git checkout master
 git merge RELEASE_X_XX
 ```
 
-and steps D-G from the [Create a GitHub release](#d-build-new-docs) workflow need to be repeated to create a new GitHub release that match to the Bioconductor release. 
+> ⚠️ A branch name like `RELEASE_X_XX` indicates the BioConducotr Release version, which we should be looking at. 
+> - **DON'T** try to look for a number that's written in `DESCRIPTION` file. 
+> - **DON'T** merge from the `master` branch of `bioc` remote, because it is becoming the developmental branch of the next BioC release. 
+
+and steps D-G from the [Create a GitHub release](#d-build-new-docs) workflow need to be repeated, but only on the `master` branch, to create a new GitHub release that match to the Bioconductor release. 
+
+Finally, update `devel` branch so everyone in the group can be on the same page.
+
+```
+git checkout devel
+git merge master
+```
+
+Congratulations for the new BioConductor Release!
+
