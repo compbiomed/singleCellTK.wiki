@@ -213,5 +213,5 @@ git checkout devel
 git merge master
 ```
 
-Congratulations for the new BioConductor Release!
+🎉 Congratulations on the new BioConductor Release! 
 
