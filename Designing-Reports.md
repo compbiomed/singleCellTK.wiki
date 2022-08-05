@@ -57,3 +57,6 @@ Tell benefits of modular structure and explain how they work
 
 # Control variables in reports:
 Control variables differ from other parameters in the sense that they do not have an effect on the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered. 
+
+# Reports directory in singleCellTK
+Show the directory path here.
