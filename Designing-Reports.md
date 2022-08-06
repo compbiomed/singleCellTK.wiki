@@ -28,13 +28,13 @@ SessionInfo
 
 
 # Process Steps: (make a figure)
-a. If a short individual report (give examples):
+a. If a short individual report (e.g. differentialExpression or a single algorithm from QC):
 1. Create rmarkdown file in /rmakdown folder (confirm dir)
 2. Insert/update the header section (add required analysis parameters and control parameters)
 3. Add content including library calls, description/introduction, analysis code, summary, sessionInfo
 4. Create an R function “reportAlgorithmName” that calls this rmarkdown and stores the output file. 
 
-b. If a large report that calls a number of distinct functions possibly a workflow:
+b. If a large report that calls a number of distinct functions possibly a workflow (e.g. complete Seurat workflow or a collection of algorithms from QC such as cellQC):
 1. Divide the workflow into individual steps where each individual step as a separate report (refer to a)
 2. Create an rmarkdown for file for the workflow
 3. Insert/update the header section
