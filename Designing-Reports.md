@@ -43,10 +43,21 @@ b. If a large report that calls a number of distinct functions possibly a workfl
 6. Call variables to display content usint cat() where appropriate.
 7. Create R function “reportWorkflowName” that calls this overall workflow rmarkdown and stores the output file.
 
+### Reports directory in singleCellTK
+Add report markdown files in the following directory:
+
+singleCellTK/inst/rmarkdown/yourAlgorithm/yourAlgorithmReport.rmd
+
+
 # Report calling function:
 An R function that can be called with input data and params from the R environment to generate a report. Typically, this function checks for validity of the input object and params (or sets default values), checks for the output path, calls the rmarkdown to render the report and finally saves both the output object (includes all computed data) and the report document to the defined directory.
 
 (add figure that shows structure of this function)
+
+### Report functions directory 
+Function call for the rmarkdown should be created in the R file below:
+
+singleCellTK/R/htmlReports.R
 
 # Modular Structure for Reports
 The modular structure, where a larger report is divided into smaller individual reports, helps with re-usability and easy maintenance of reports. See for example, how the Seurat Workflow report re-uses individual reports for various sections of the report:
@@ -58,5 +69,6 @@ Tell benefits of modular structure and explain how they work
 # Control variables in reports:
 Control variables differ from other parameters in the sense that they do not have an effect on the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered. 
 
-# Reports directory in singleCellTK
-Show the directory path here.
+
+
+
