@@ -8,7 +8,7 @@ One aspect of singleCellTK is the generation of comprehensive reports that input
 - Easier if you want to share your results or the analysis
 - Just needs input data and params
 
-# Examples of existing reports:
+# Examples of existing reports: (add gifs or images)
 ## Differential Expression Report:
 Load up the data into a SCE object, define parameters such as the assay to use and and the groups for differential expression. The report compiles the results of the differential expression including a table that shows the top differentially expressed features and various plots to visualize these features.
 
@@ -49,7 +49,7 @@ Add report markdown files in the following directory:
 singleCellTK/inst/rmarkdown/yourAlgorithm/yourAlgorithmReport.rmd
 
 
-# Report calling function:
+# Report calling function: (add figure and example/template) 
 An R function that can be called with input data and params from the R environment to generate a report. Typically, this function checks for validity of the input object and params (or sets default values), checks for the output path, calls the rmarkdown to render the report and finally saves both the output object (includes all computed data) and the report document to the defined directory.
 
 (add figure that shows structure of this function)
@@ -66,7 +66,7 @@ Tell benefits of modular structure and explain how they work
 (Figures from ppt) - https://drive.google.com/file/d/10BnuGvfJlCTRuK5bAE-Uk5BXieoX5XLS/view?usp=sharing
 
 
-# Control variables in reports:
+# Control variables in reports: (add example)
 Control variables differ from other parameters in the sense that they do not have an effect on the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered. 
 
 
