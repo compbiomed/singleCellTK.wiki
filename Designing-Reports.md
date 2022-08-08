@@ -54,6 +54,14 @@ An R function that can be called with input data and params from the R environme
 
 (add figure that shows structure of this function)
 
+1. Create an R function "reportAlgoName" and add parameters including the input SingleCellExperiment object (inSCE), technical parameters (such as which assay to use, choice of dimensionality reduction components, clustering resolution, variable features etc.), control parameters (such as choice of description, if a plot should be displayed, what level of heading to use etc.) and the output path of the rendered document. 
+2. In the function, first test if the input SCE object is valid and return an error if it is not.
+3. Check if the values against the technical parameters are valid, i.e. if the values specified actually exist in the input SCE object. Return error or use a default value with warning if a parameter is not valid.
+4. Check if the output path specified by the user is valid and exists, otherwise use a default path (possibly the current working directory) and return a warning. 
+5. Render the rmarkdown file for this algorithm/workflow by using the render rmarkdown::render function and specify the output path to store the rendered file.
+6. Save the SCE object (which now contains the computations from the report) in the output path for later use.
+7. Return the SCE object from this function, so this object can be used from the same R environment where this function was called from.
+
 ### Report functions directory 
 Function call for the rmarkdown should be created in the R file below:
 
