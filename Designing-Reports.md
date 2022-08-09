@@ -71,6 +71,9 @@ Function call for the rmarkdown should be created in the R file below:
 singleCellTK/R/htmlReports.R
 
 # Modular Structure for Reports
+
+![modular](https://user-images.githubusercontent.com/33160268/183679084-576a1d7d-f179-497d-8e3b-9c60d77c2852.png)
+
 The modular structure, where a larger report is divided into smaller individual reports, helps with re-usability and easy maintenance of reports. See for example, how the Seurat Workflow report re-uses individual reports for various sections of the report:
 (add figure from ppt)
 Tell benefits of modular structure and explain how they work
