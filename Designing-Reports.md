@@ -80,8 +80,29 @@ Tell benefits of modular structure and explain how they work
 
 
 
-# Control variables in reports: (add example)
-Control variables differ from other parameters in the sense that they do not have an effect on the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered. 
+# Control variables in reports (add example)
+Control variables differ from other parameters in the sense that they do not affect the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered.
+
+Below we define and describe a few of the use-cases of control variables:
+
+### Control if a snippet/section of code should be evaluated in the report.
+
+
+### Control if a particular plot should be visualized in the report.
+
+### Control the level of heading to use in a report. 
+
+### Control the text of titles and descriptions in the report.
+
+### Control if a description should be shown or hidden in the report
+
+### Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
+
+### Control report specific plotting options such as defining number of rows and columns for multiple plots
+
+### Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
+
+
 
 
 
