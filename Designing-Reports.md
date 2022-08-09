@@ -85,22 +85,22 @@ Control variables differ from other parameters in the sense that they do not aff
 
 Below we define and describe a few of the use-cases of control variables:
 
-#### Control if a snippet/section of code should be evaluated in the report.
+#### Control if a snippet/section of code should be evaluated in the report
 
 
-### Control if a particular plot should be visualized in the report.
+#### Control if a particular plot should be visualized in the report
 
-### Control the level of heading to use in a report. 
+#### Control the level of heading to use in a report 
 
-### Control the text of titles and descriptions in the report.
+#### Control the text of titles and descriptions in the report
 
-### Control if a description should be shown or hidden in the report
+#### Control if a description should be shown or hidden in the report
 
-### Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
+#### Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
 
-### Control report specific plotting options such as defining number of rows and columns for multiple plots
+#### Control report specific plotting options such as defining number of rows and columns for multiple plots
 
-### Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
+#### Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
 
 
 
