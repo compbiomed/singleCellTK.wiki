@@ -27,7 +27,10 @@ Summary: Paragraph that describes the analysis run and the results computed.
 SessionInfo
 
 
-# Process Steps: (make a figure)
+# Process Steps:
+
+![Picture2](https://user-images.githubusercontent.com/33160268/183641799-ad8d4def-3046-4c09-acd9-d5d3b1f7d4f8.png)
+
 a. If a short individual report (e.g. differentialExpression or a single algorithm from QC):
 1. Create rmarkdown file in /rmakdown folder (confirm dir)
 2. Insert/update the header section (add required analysis parameters and control parameters)
@@ -52,7 +55,7 @@ singleCellTK/inst/rmarkdown/yourAlgorithm/yourAlgorithmReport.rmd
 # Report calling function: (add figure and example/template) 
 An R function that can be called with input data and params from the R environment to generate a report. Typically, this function checks for validity of the input object and params (or sets default values), checks for the output path, calls the rmarkdown to render the report and finally saves both the output object (includes all computed data) and the report document to the defined directory.
 
-(add figure that shows structure of this function)
+![Picture3](https://user-images.githubusercontent.com/33160268/183641998-d5d1c8b0-c9ad-415b-a8f6-df5d8f53d8a0.png)
 
 1. Create an R function "reportAlgoName" and add parameters including the input SingleCellExperiment object (inSCE), technical parameters (such as which assay to use, choice of dimensionality reduction components, clustering resolution, variable features etc.), control parameters (such as choice of description, if a plot should be displayed, what level of heading to use etc.) and the output path of the rendered document. 
 2. In the function, first test if the input SCE object is valid and return an error if it is not.
