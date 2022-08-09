@@ -29,7 +29,7 @@ SessionInfo
 
 # Process Steps:
 
-![Picture2](https://user-images.githubusercontent.com/33160268/183641799-ad8d4def-3046-4c09-acd9-d5d3b1f7d4f8.png)
+![Picture2](https://user-images.githubusercontent.com/33160268/183642189-e22676e9-3947-4d34-b219-ba43f084e245.png)
 
 a. If a short individual report (e.g. differentialExpression or a single algorithm from QC):
 1. Create rmarkdown file in /rmakdown folder (confirm dir)
