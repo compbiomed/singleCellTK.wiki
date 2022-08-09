@@ -85,7 +85,7 @@ Control variables differ from other parameters in the sense that they do not aff
 
 Below we define and describe a few of the use-cases of control variables:
 
-### Control if a snippet/section of code should be evaluated in the report.
+#### Control if a snippet/section of code should be evaluated in the report.
 
 
 ### Control if a particular plot should be visualized in the report.
