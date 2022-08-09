@@ -71,7 +71,10 @@ singleCellTK/R/htmlReports.R
 The modular structure, where a larger report is divided into smaller individual reports, helps with re-usability and easy maintenance of reports. See for example, how the Seurat Workflow report re-uses individual reports for various sections of the report:
 (add figure from ppt)
 Tell benefits of modular structure and explain how they work
-(Figures from ppt) - https://drive.google.com/file/d/10BnuGvfJlCTRuK5bAE-Uk5BXieoX5XLS/view?usp=sharing
+
+
+<img width="796" alt="Picture1" src="https://user-images.githubusercontent.com/33160268/183641287-a3366c87-41f3-4976-a130-6d8753da837b.png">
+
 
 
 # Control variables in reports: (add example)
