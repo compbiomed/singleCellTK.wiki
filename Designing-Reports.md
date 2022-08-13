@@ -75,11 +75,11 @@ singleCellTK/R/htmlReports.R
 
 # Modular Structure for Reports
 
-![modular](https://user-images.githubusercontent.com/33160268/183679084-576a1d7d-f179-497d-8e3b-9c60d77c2852.png)
+A modular structure helps with re-usability and is generally less error-prone. If you want to create a report for a larger workflow, it is better suited that you create a modularized structure where the highest level (workflow) calls other individual reports for different sections/processes of the workflow. 
 
-The modular structure, where a larger report is divided into smaller individual reports, helps with re-usability and easy maintenance of reports. See for example, how the Seurat Workflow report re-uses individual reports for various sections of the report:
-(add figure from ppt)
-Tell benefits of modular structure and explain how they work
+For example, in the figure below, "xyzReport" is a larger workflow report that calls "fmReport" (a report that curates marker selection algorithms along with required visualizations) multiple times with different parameters. This report gets rendered and populates the section in the larger report where it is called using the "knit_child" function. Similarly, the "fmReport" calls a very general "visualizationReport" that creates and renders various plots depending on the input parameters. This hierarchal structure makes it easier for you as developer to maintain and fix bugs in the long run.
+
+![modular](https://user-images.githubusercontent.com/33160268/183679084-576a1d7d-f179-497d-8e3b-9c60d77c2852.png)
 
 
 <img width="796" alt="Picture1" src="https://user-images.githubusercontent.com/33160268/183641287-a3366c87-41f3-4976-a130-6d8753da837b.png">
