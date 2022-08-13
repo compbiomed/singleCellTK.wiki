@@ -81,6 +81,7 @@ For example, in the figure below, "xyzReport" is a larger workflow report that c
 
 ![modular](https://user-images.githubusercontent.com/33160268/183679084-576a1d7d-f179-497d-8e3b-9c60d77c2852.png)
 
+The figure below highlights the modular structure of a currently existing report (add link here) for the Seurat workflow. The Seurat workflow is quite detailed, therefore, it is a good idea to divide it into individual modular reports that can collectively make up the whole Seurat workflow. The red highlighted text shows the contents of the output rendered document, while the black boxes indicate the individual rmd files that make up the report. Initially, a separate report is created for each individual task, e.g. Feature Selection, Dimensionality Reduction etc., which are then called in higher level rmd files i.e. Seurat Run or Seurat Results (based on the intended target of the report), which are finally called in the highest level of report i.e. the SeuratReport. 
 
 <img width="796" alt="Picture1" src="https://user-images.githubusercontent.com/33160268/183641287-a3366c87-41f3-4976-a130-6d8753da837b.png">
 
@@ -91,22 +92,25 @@ Control variables differ from other parameters in the sense that they do not aff
 
 Below we define and describe a few of the use-cases of control variables:
 
-#### Control if a snippet/section of code should be evaluated in the report
+**1. Control if a snippet/section of code should be evaluated in the report**
+Imagine if there is a section of code in your individual report that you might need to run in a specific instance but not all times. In such cases, it is better to use a control variable that can turn this on or off with some default value. 
+
+**2. Control if a particular plot should be visualized in the report**
+You may have multiple plots in a single report and might want to turn one or the other on or off. 
+
+**3. Control the level of heading to use in a report**
+When you render a report individually, the headings start from level 1 (#) and onwards (## and ## etc.). However, if you call this individual report in a larger report, it might be a good idea to keep a variable that adjusts these heading levels in the individual report, i.e. # (first level) to ## (second level) and onwards, to make sure that the final output document has correct heading levels rendered. Incorrectly doing so may result in a cluttered final document. 
+
+**4. Control the text of titles and descriptions in the report**
 
 
-#### Control if a particular plot should be visualized in the report
+**5. Control if a description should be shown or hidden in the report**
 
-#### Control the level of heading to use in a report 
+6. Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
 
-#### Control the text of titles and descriptions in the report
+7. Control report specific plotting options such as defining number of rows and columns for multiple plots
 
-#### Control if a description should be shown or hidden in the report
-
-#### Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
-
-#### Control report specific plotting options such as defining number of rows and columns for multiple plots
-
-#### Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
+8. Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
 
 
 
