@@ -1,6 +1,9 @@
 # Introduction
 One aspect of singleCellTK is the generation of comprehensive reports that input data with corresponding parameters and generate a PDF/HTML report that contains the description of overall process, methods or algorithms used, results computed, various related plots along with a brief summary, all integrated together in a single easy to read document.
 
+![sctk_report_gif](https://user-images.githubusercontent.com/33160268/184507579-5f2feb02-347c-4b67-9cab-47923368f6c0.gif)
+
+
 # Why make reports?
 - Descriptive form makes it easier for the users to understand the analysis (data, steps & results)
 - You don’t have to run each step separately (as with GUI or Console)
