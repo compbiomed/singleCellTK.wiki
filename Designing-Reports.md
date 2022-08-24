@@ -57,7 +57,7 @@ Add report markdown files in the following directory:
 singleCellTK/inst/rmarkdown/yourAlgorithm/yourAlgorithmReport.rmd
 
 
-# Report calling function: (add figure and example/template) 
+# Report calling function:
 An R function that can be called with input data and params from the R environment to generate a report. Typically, this function checks for validity of the input object and params (or sets default values), checks for the output path, calls the rmarkdown to render the report and finally saves both the output object (includes all computed data) and the report document to the defined directory.
 
 ![Picture3](https://user-images.githubusercontent.com/33160268/183641998-d5d1c8b0-c9ad-415b-a8f6-df5d8f53d8a0.png)
