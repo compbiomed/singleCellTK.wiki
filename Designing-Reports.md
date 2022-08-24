@@ -11,24 +11,26 @@ One aspect of singleCellTK is the generation of comprehensive reports that input
 - Easier if you want to share your results or the analysis
 - Just needs input data and params
 
-# Examples of existing reports: (add gifs or images)
+# Examples of existing reports:
 ## Differential Expression Report:
 Load up the data into a SCE object, define parameters such as the assay to use and and the groups for differential expression. The report compiles the results of the differential expression including a table that shows the top differentially expressed features and various plots to visualize these features.
 
-## Seurat Report: (add figure)
+Differential Expression report can be found here: https://github.com/compbiomed/singleCellTK/tree/master/inst/rmarkdown/de
+
+## Seurat Report:
 Typically, you load up data into a SCE object and use the ‘runSeuratReport’ function to run the workflow and generate a report. This runs all steps in the Seurat workflow controlled by the parameters to the ‘runSeuratReport’ function. 
 
 The output document generated contains description of the input data followed by all steps of the Seurat workflow that contain the description of the workflow step, the code for this part of the analysis, resulting plots or tables, and additionally a small summary for this part of the analysis that can be copy pasted to papers or presentations.
 
 The markup of the report is defined in such a modular and flexible manner that if a user desires to re-run the analysis (and re-generate the report document) by changing parameters to a specific part of the workflow, the report will re-compute only that specific part and the parts that depend on it, essentially saving computational resources and time.
-Give example of control params. 
 
-Overall structure of a report: (add a figure with function call explaining interactions)
-Header Section: Title, authors, report output params, analysis params
-Content: Analysis description, code, plots, tables.
-Summary: Paragraph that describes the analysis run and the results computed.
-SessionInfo
+Overall structure of a report:
+1. Header Section: Title, authors, report output params, analysis params
+2. Content: Analysis description, code, plots, tables.
+3. Summary: Paragraph that describes the analysis run and the results computed.
+4. SessionInfo
 
+Seurat Report can be found here: https://github.com/compbiomed/singleCellTK/tree/master/inst/rmarkdown/seurat
 
 # Process Steps:
 
@@ -87,7 +89,7 @@ The figure below highlights the modular structure of a currently existing report
 
 
 
-# Control variables in reports (add example)
+# Control variables in reports
 Control variables differ from other parameters in the sense that they do not affect the analysis, but only on the output document. These control variables control different levels of headings, to show or hide description and plots in a particular report, or if the computation from an analysis should be re-run or skipped when the document is re-rendered.
 
 Below we define and describe a few of the use-cases of control variables:
@@ -102,15 +104,15 @@ You may have multiple plots in a single report and might want to turn one or the
 When you render a report individually, the headings start from level 1 (#) and onwards (## and ## etc.). However, if you call this individual report in a larger report, it might be a good idea to keep a variable that adjusts these heading levels in the individual report, i.e. # (first level) to ## (second level) and onwards, to make sure that the final output document has correct heading levels rendered. Incorrectly doing so may result in a cluttered final document. 
 
 **4. Control the text of titles and descriptions in the report**
+Sometimes you may want to have dynamic titles and in such cases, you might want to use variables that can store the titles or the descriptions when particular reports are called instead of having permanent text.
 
 
 **5. Control if a description should be shown or hidden in the report**
+In specific cases, just plots or the tables from the report may be required from individual reports. In this case, it is better to have a control variable that can turn off the description from the individual report.
 
-6. Control if a particular report should only run the algorithm (without plotting results) or only plot the results (without re-running the algorithm) from a previous computation
+**7. Control report specific plotting options**
+It is helpful to have variables that control various plotting options such as defining number of rows and columns for multiple plots, text to describe the plots and other such options which cannot be directly passed onto the plotting functions and are only concerned with how plots display in reports.
 
-7. Control report specific plotting options such as defining number of rows and columns for multiple plots
-
-8. Control report specific technical parameters that let you re-run or iterate code sections for a specific number of times
 
 
 
