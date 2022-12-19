@@ -180,7 +180,7 @@ http://bioconductor.org/checkResults/release/bioc-LATEST/singleCellTK/
 
 ## E) Bioconductor post-release
 
-These steps need to be done after each new release:
+The following steps need to be completed after each new Bioconductor release to ensure that there is a release version on GitHub that matches Bioconductor. This will ensure that appropriate documentation with the corresponding version number can be put on the website. Bioconductor will create a new branch of the form `RELEASE_X_XX` which has the latest release. The middle number of the release will be bumped to the next even number in this release (e.g. v2.7.3 will get changed to v2.8.0). Then on the Bioconductor repo's master branch (which serves as the development branch), the version number will be incremented again (e.g. v2.8.0 to v2.9.0). Thus the public version will be v2.8.0 and the development/master branch will be v2.9.0. 
 
 1. Fetch the new version stored in the branch that looks like `RELEASE_X_XX` (e.g. RELEASE_3_14), create a copy branch, and push it back to the main repo:
 
@@ -188,25 +188,22 @@ These steps need to be done after each new release:
 git fetch bioc
 git checkout bioc/RELEASE_X_XX
 git switch -c RELEASE_X_XX
-git push upstream
 ```
 
 2. Merge from the release branch so that only the version number in the `DESCRIPTION` file should be updated. 
 
-⚠️ Do not merge the BioC release to `devel` branch yet, because there might already be some updates in `devel` after you pushed to `bioc/master`. We should really keep things in GitHub Release and BioConductor Release consistent. 
+⚠️ Do not merge the BioC release to `devel` branch yet, because there might already be some updates in `devel` after you pushed to `bioc/master`. Releases in GitHub and BioConductor should be kept consistent. 
 
 ```
 git checkout master
 git merge RELEASE_X_XX
 ```
 
-> ⚠️ A branch name like `RELEASE_X_XX` indicates the BioConducotr Release version, which we should be looking at. 
-> - **DON'T** try to look for a number that's written in `DESCRIPTION` file. 
-> - **DON'T** merge from the `master` branch of `bioc` remote, because it is becoming the developmental branch of the next BioC release. 
+> **DO NOT** merge from the `master` branch of `bioc` remote (i.e. `bioc/master`), because it is the developmental branch for the next BioC release. 
 
-and steps D-G from the [Create a GitHub release](#d-build-new-docs) workflow need to be repeated, but only on the `master` branch, to create a new GitHub release that match to the Bioconductor release. 
+3. Repeat steps D through I from the [Create a GitHub release](#d-build-new-docs) workflow to update the documentation and create the new GitHub release. Note that step F does **NOT** need to be done as you are already on the master branch. 
 
-Finally, update `devel` branch so everyone in the group can be on the same page.
+4. Update `devel` branch so the newest changes will be included in the development branch:
 
 ```
 git checkout devel
