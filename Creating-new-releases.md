@@ -199,9 +199,9 @@ git checkout master
 git merge RELEASE_X_XX
 ```
 
-> **DO NOT** merge from the `master` branch of `bioc` remote (i.e. `bioc/master`), because it is the developmental branch for the next BioC release. 
+⚠️ **DO NOT** merge from the `master` branch of `bioc` remote (i.e. `bioc/master`), because it is the developmental branch for the next Bioconductor release. 
 
-3. Repeat steps D through I from the [Create a GitHub release](#d-build-new-docs) workflow to update the documentation and create the new GitHub release. Note that step F does **NOT** need to be done as you are already on the master branch. 
+3. Repeat steps D through I from the [Create a GitHub release](#d-build-new-docs) workflow to update the documentation and create the new GitHub release. Note that in step F, you do **NOT** need to merge from devel. You only need to do the last line to push the master to upstream repo. 
 
 4. Update `devel` branch so the newest changes will be included in the development branch:
 
