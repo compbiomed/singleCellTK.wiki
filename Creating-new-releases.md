@@ -201,9 +201,21 @@ git merge RELEASE_X_XX
 
 ⚠️ **DO NOT** merge from the `master` branch of `bioc` remote (i.e. `bioc/master`), because it is the developmental branch for the next Bioconductor release. 
 
-3. Repeat steps D through I from the [Create a GitHub release](#d-build-new-docs) workflow to update the documentation and create the new GitHub release. Note that in step F, you do **NOT** need to merge from devel. You only need to do the last line to push the master to upstream repo. 
+3. Update the NEWS file
 
-4. Update `devel` branch so the newest changes will be included in the development branch:
+Add a section to the top of the NEWS.md file that follows this format:
+
+```
+Changes in Version 2.10.0 (2023-04-25)
+================================================================================
+* Updated version to match Bioconductor X.XX
+```
+
+Ideally, the date will match the Bioconductor commit which can be found by typing `git log`. Make sure the Bioconductor release version matches the branch. 
+
+4. Repeat steps D through I from the [Create a GitHub release](#d-build-new-docs) workflow to update the documentation and create the new GitHub release. Note that in step F, you do **NOT** need to merge from devel. You only need to do the last line to push the master to upstream repo. 
+
+5. Update `devel` branch so the newest changes will be included in the development branch:
 
 ```
 git checkout devel
