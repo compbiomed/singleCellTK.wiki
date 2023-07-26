@@ -47,7 +47,7 @@ Make sure to quickly look around the new website to ensure everything is in orde
 The new changes in the DESCRIPTION, NEWS, and pkgdown files can be committed:
 
 ```
-git commit * -m "new version 2.0.1"
+git commit -a -m "new version 2.0.1"
 ```
 
 ## F) Merge into master
